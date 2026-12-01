@@ -1,0 +1,7 @@
+source,label,sampled,failed,common_dimensions,formats,mean_aspect_ratio,mean_brightness,brightness_std
+ffhq,real,200,0,"[((256, 256), 200)]",{'JPEG': 200},1.0,117.3,26.77
+sd15_dff,fake,200,0,"[((512, 512), 200)]",{'JPEG': 200},1.0,116.33,14.7
+sd21_kaggle,fake,200,0,"[((768, 768), 200)]",{'JPEG': 200},1.0,118.9,11.69
+sdxl_hf,fake,200,0,"[((224, 224), 200)]",{'PNG': 200},1.0,102.88,21.68
+stylegan,fake,200,0,"[((256, 256), 200)]",{'JPEG': 200},1.0,114.83,27.59
+wiki,real,200,0,"[((440, 660), 15), ((440, 293), 9), ((440, 587), 6)]","{'JPEG': 192, 'PNG': 8}",0.867,109.13,32.94

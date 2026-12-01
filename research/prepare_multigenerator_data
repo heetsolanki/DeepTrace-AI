@@ -1,0 +1,344 @@
+
+from pathlib import Path
+from collections import Counter
+import csv
+import random
+import shutil
+
+SEED = 42
+rng = random.Random(SEED)
+
+RAW = Path("data/raw")
+OUTPUT = Path("data/multigenerator")
+MANIFEST = OUTPUT / "manifest.csv"
+
+ORIGINAL = RAW / "real_vs_fake" / "real-vs-fake"
+DFF = RAW / "deepfakeface"
+SDXL = RAW / "sdxl_faces" / "images"
+
+KAGGLE = (
+    RAW / "kaggle_stable_diffusion"
+    / "stable-diffusion-face-dataset"
+)
+
+EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+
+if OUTPUT.exists():
+    raise RuntimeError(
+        f"{OUTPUT} already exists. "
+        "Existing data will not be overwritten."
+    )
+
+
+def list_images(folder):
+    if not folder.exists():
+        raise FileNotFoundError(folder)
+
+    images = sorted(
+        p for p in folder.rglob("*")
+        if p.is_file() and p.suffix.lower() in EXTENSIONS
+    )
+
+    if not images:
+        raise RuntimeError(f"No images found in {folder}")
+
+    return images
+
+
+def sample_images(folder, count):
+    images = list_images(folder)
+
+    if len(images) < count:
+        raise RuntimeError(
+            f"Not enough images in {folder}: "
+            f"need {count}, found {len(images)}"
+        )
+
+    return rng.sample(images, count)
+
+
+records = []
+counts = Counter()
+used_paths = set()
+
+
+def add_images(paths, split, label, source, generator):
+    destination = OUTPUT / split / label
+    destination.mkdir(parents=True, exist_ok=True)
+
+    for path in paths:
+        resolved = path.resolve()
+
+        if resolved in used_paths:
+            raise RuntimeError(
+                f"Source image reused across selections: {path}"
+            )
+
+        used_paths.add(resolved)
+
+        index = counts[(split, label, source)]
+        counts[(split, label, source)] += 1
+
+        filename = (
+            f"{source}_{index:06d}"
+            f"{path.suffix.lower()}"
+        )
+
+        target = destination / filename
+
+        shutil.copy2(path, target)
+
+        records.append({
+            "split": split,
+            "label": label,
+            "source": source,
+            "generator": generator,
+            "original_path": str(path),
+            "output_path": str(target)
+        })
+
+
+# --------------------------------------------------
+# 1. ORIGINAL DATASET
+# --------------------------------------------------
+
+print("Preparing FFHQ and StyleGAN...")
+
+add_images(
+    sample_images(ORIGINAL / "train" / "real", 3000),
+    "train", "real", "ffhq", "camera"
+)
+
+add_images(
+    sample_images(ORIGINAL / "train" / "fake", 1500),
+    "train", "fake", "stylegan", "StyleGAN"
+)
+
+add_images(
+    sample_images(ORIGINAL / "valid" / "real", 400),
+    "valid", "real", "ffhq", "camera"
+)
+
+add_images(
+    sample_images(ORIGINAL / "valid" / "fake", 400),
+    "valid", "fake", "stylegan", "StyleGAN"
+)
+
+
+# --------------------------------------------------
+# 2. DEEPFAKEFACE - PAIRED REAL / FAKE
+# --------------------------------------------------
+
+print("Preparing DeepFakeFace...")
+
+def paired_dff(split):
+    real_root = DFF / "wiki" / "wiki"
+    fake_root = DFF / "text2img" / "text2img"
+
+    real_map = {
+        str(p.relative_to(real_root)): p
+        for p in list_images(real_root)
+    }
+
+    fake_map = {
+        str(p.relative_to(fake_root)): p
+        for p in list_images(fake_root)
+    }
+
+    keys = sorted(set(real_map) & set(fake_map))
+
+    rng.shuffle(keys)
+
+    if len(keys) < 3000:
+        raise RuntimeError("Insufficient paired DFF images")
+
+    # Match the existing DFF preparation's seed-based
+    # split assignment, but reconstruct from the manifest
+    # rather than assuming this shuffle matches it.
+    return real_map, fake_map, keys
+
+
+# Use the existing split manifest to preserve the
+# established train/validation/test separation.
+
+DFF_MANIFEST = Path("data/finetuning/manifest.csv")
+
+if not DFF_MANIFEST.exists():
+    raise FileNotFoundError(DFF_MANIFEST)
+
+with DFF_MANIFEST.open(
+    newline="", encoding="utf-8"
+) as file:
+    dff_rows = list(csv.DictReader(file))
+
+
+def dff_paths(split, label):
+    paths = [
+        Path(row["original_path"])
+        for row in dff_rows
+        if row["split"] == split
+        and row["label"] == label
+        and "deepfakeface" in row["original_path"].lower().replace("\\", "/")
+    ]
+
+    if not paths:
+        raise RuntimeError(
+            f"No DFF entries found for {split}/{label}. "
+            "Check the manifest's original_path values."
+        )
+
+    missing = [str(p) for p in paths if not p.is_file()]
+
+    if missing:
+        raise FileNotFoundError(
+            f"Missing DFF source file: {missing[0]}"
+        )
+
+    return paths
+
+
+add_images(
+    rng.sample(dff_paths("train", "real"), 3000),
+    "train", "real", "wiki", "camera"
+)
+
+add_images(
+    rng.sample(dff_paths("train", "fake"), 1500),
+    "train", "fake", "sd15_dff", "SD1.5"
+)
+
+add_images(
+    rng.sample(dff_paths("valid", "real"), 400),
+    "valid", "real", "wiki", "camera"
+)
+
+add_images(
+    rng.sample(dff_paths("valid", "fake"), 200),
+    "valid", "fake", "sd15_dff", "SD1.5"
+)
+
+
+# --------------------------------------------------
+# 3. KAGGLE SD 2.1
+# --------------------------------------------------
+
+print("Preparing Kaggle SD 2.1...")
+
+sd21_root = KAGGLE / "768"
+sd21_images = list_images(sd21_root)
+
+# Group same gender + filename across resolution
+# variants. We select only the 768 version.
+sd21_groups = {}
+
+for path in sd21_images:
+    group_id = (
+        path.parent.name.lower(),
+        path.stem.lower()
+    )
+
+    sd21_groups.setdefault(group_id, []).append(path)
+
+groups = list(sd21_groups.values())
+rng.shuffle(groups)
+
+if len(groups) < 1900:
+    raise RuntimeError(
+        "Insufficient SD 2.1 filename groups"
+    )
+
+train_sd21 = [group[0] for group in groups[:1500]]
+valid_sd21 = [group[0] for group in groups[1500:1600]]
+test_sd21 = [group[0] for group in groups[1600:1900]]
+
+add_images(
+    train_sd21,
+    "train", "fake", "sd21_kaggle", "SD2.1"
+)
+
+add_images(
+    valid_sd21,
+    "valid", "fake", "sd21_kaggle", "SD2.1"
+)
+
+# Separate generator-specific holdout.
+add_images(
+    test_sd21,
+    "test", "fake", "sd21_kaggle", "SD2.1"
+)
+
+
+# --------------------------------------------------
+# 4. HUGGING FACE SDXL
+# --------------------------------------------------
+
+print("Preparing Hugging Face SDXL...")
+
+sdxl_images = list_images(SDXL)
+rng.shuffle(sdxl_images)
+
+if len(sdxl_images) < 1920:
+    raise RuntimeError(
+        "Expected at least 1920 SDXL images"
+    )
+
+add_images(
+    sdxl_images[:1500],
+    "train", "fake", "sdxl_hf", "SDXL"
+)
+
+add_images(
+    sdxl_images[1500:1600],
+    "valid", "fake", "sdxl_hf", "SDXL"
+)
+
+add_images(
+    sdxl_images[1600:1920],
+    "test", "fake", "sdxl_hf", "SDXL"
+)
+
+
+# --------------------------------------------------
+# 5. SAVE MANIFEST
+# --------------------------------------------------
+
+OUTPUT.mkdir(parents=True, exist_ok=True)
+
+with MANIFEST.open(
+    "w", newline="", encoding="utf-8"
+) as file:
+    writer = csv.DictWriter(
+        file,
+        fieldnames=[
+            "split",
+            "label",
+            "source",
+            "generator",
+            "original_path",
+            "output_path"
+        ]
+    )
+
+    writer.writeheader()
+    writer.writerows(records)
+
+
+print("\nMULTI-GENERATOR DATASET COMPLETE")
+print("=" * 50)
+
+for split in ["train", "valid", "test"]:
+    for label in ["real", "fake"]:
+        count = sum(
+            row["split"] == split
+            and row["label"] == label
+            for row in records
+        )
+        print(f"{split}/{label}: {count}")
+
+print("\nGenerator counts:")
+
+for key, value in sorted(counts.items()):
+    print(f"{key}: {value}")
+
+print("\nTotal images:", len(records))
+print("Manifest:", MANIFEST)
