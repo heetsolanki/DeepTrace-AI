@@ -110,6 +110,10 @@ class ImageApiHttpTests(unittest.TestCase):
                 self.assertEqual(result["model"], "experiment9")
                 self.assertIn(result["device"], {"cpu", "cuda"})
                 self.assertEqual(result["prediction"], result["full_image"]["prediction"])
+                self.assertAlmostEqual(
+                    result["full_image_boundary_distance"],
+                    abs(result["full_image"]["fake_probability"] - 0.5),
+                )
                 self.assertEqual(
                     set(result["class_probabilities"]),
                     {"fake", "real"},
