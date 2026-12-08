@@ -67,6 +67,14 @@ class FakeDetector:
 
 
 class ImageApiTests(unittest.TestCase):
+    def test_boundary_distance_uses_unrounded_full_score(self):
+        upload = self.make_upload(encode_image(Image.new("RGB", (2, 2))))
+        response = main.ImagePredictionResponse(**self.invoke_with_detector(upload, FakeDetector()))
+        for score, distance in ((0.0, 0.5), (0.4999, 0.0001), (0.5, 0.0), (0.56, 0.06), (1.0, 0.5)):
+            with self.subTest(score=score):
+                response.full_image.fake_probability = score
+                self.assertAlmostEqual(response.model_dump()["full_image_boundary_distance"], distance)
+
     def make_upload(self, content, content_type="image/png", filename="sample.png"):
         return UploadFile(
             filename=filename,

@@ -7,7 +7,7 @@ from typing import Literal, NoReturn
 import torch
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from pydantic import BaseModel
+from pydantic import BaseModel, computed_field
 from PIL import Image, UnidentifiedImageError
 
 from backend.services.detector import FaceDetectionError
@@ -69,6 +69,15 @@ class ImagePredictionResponse(BaseModel):
     face_detection: FaceDetectionResponse
     agreement: bool | None
     warning_codes: list[str]
+
+    @computed_field(description=(
+        "Absolute distance of the full-image fake softmax score from 0.5, "
+        "on a 0 to 0.5 scale. Zero means a tie. This measures score "
+        "separation and does not estimate the chance of a correct prediction."
+    ))
+    @property
+    def full_image_boundary_distance(self) -> float:
+        return abs(self.full_image.fake_probability - 0.5)
 
 
 @asynccontextmanager
