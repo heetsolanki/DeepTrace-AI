@@ -1,0 +1,81 @@
+{
+  "diagnostic_only": true,
+  "sample_count": 12,
+  "class_mapping": {
+    "fake": 0,
+    "real": 1
+  },
+  "threshold": 0.5,
+  "uncertain_labels": [],
+  "labels_verified_by": "Each inference_tests image has an exact SHA-256 match to its label_evidence_path under data/external_test/fake or /real.",
+  "checkpoints": {
+    "E8": {
+      "path": "models/efficientnet_b0_experiment8_best.pth",
+      "sha256": "1110e0667507dfe8b15d763ce503608b5492dc87520633a3dc3b2beb314af9e6",
+      "loaded_successfully": true,
+      "architecture": "torchvision EfficientNet-B0"
+    },
+    "E9": {
+      "path": "models/efficientnet_b0_experiment9_best.pth",
+      "sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+      "loaded_successfully": true,
+      "architecture": "torchvision EfficientNet-B0"
+    }
+  },
+  "preprocessing": {
+    "direct": "RGB conversion; resize to 224x224; ImageNet normalization.",
+    "crop": "Current backend YuNet extraction once per image; the same crop tensor is evaluated by both checkpoints; then resize to 224x224 and ImageNet normalization.",
+    "face_detection_coverage": {
+      "detected": 11,
+      "total": 12,
+      "fraction": 0.9166666666666666
+    }
+  },
+  "metrics": {
+    "E8": {
+      "full_image": {
+        "n": 12,
+        "correct": 7,
+        "accuracy": 0.5833333333333334,
+        "balanced_accuracy": 0.5
+      },
+      "yunet_crop_detected_subset": {
+        "n": 11,
+        "correct": 5,
+        "accuracy": 0.45454545454545453,
+        "balanced_accuracy": 0.4642857142857143
+      }
+    },
+    "E9": {
+      "full_image": {
+        "n": 12,
+        "correct": 8,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.625
+      },
+      "yunet_crop_detected_subset": {
+        "n": 11,
+        "correct": 6,
+        "accuracy": 0.5454545454545454,
+        "balanced_accuracy": 0.5892857142857143
+      }
+    }
+  },
+  "e9_vs_e8": {
+    "full_image": {
+      "improved": 2,
+      "regressed": 1,
+      "unchanged_both_correct": 6,
+      "unchanged_both_wrong": 3,
+      "not_comparable": 0
+    },
+    "yunet_crop": {
+      "improved": 2,
+      "regressed": 1,
+      "unchanged_both_correct": 4,
+      "unchanged_both_wrong": 4,
+      "not_comparable": 1
+    }
+  },
+  "interpretation_note": "Twelve manually collected examples form a small diagnostic regression set, not an independent evaluation or basis for threshold tuning, checkpoint selection, or fine-tuning."
+}

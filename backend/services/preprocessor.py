@@ -1,4 +1,5 @@
 
+from PIL import Image, ImageOps
 from torchvision import transforms
 
 preprocess_pipeline = transforms.Compose([
@@ -10,6 +11,16 @@ preprocess_pipeline = transforms.Compose([
     )
 ])
 
+
+def prepare_rgb_image(pil_image: Image.Image) -> Image.Image:
+    image = ImageOps.exif_transpose(pil_image)
+    if "A" in image.getbands() or "transparency" in image.info:
+        rgba_image = image.convert("RGBA")
+        background = Image.new("RGBA", rgba_image.size, (255, 255, 255, 255))
+        return Image.alpha_composite(background, rgba_image).convert("RGB")
+    return image.convert("RGB")
+
+
 def preprocess_image(pil_image):
-    image = pil_image.convert("RGB")
+    image = prepare_rgb_image(pil_image)
     return preprocess_pipeline(image)
