@@ -1,5 +1,24 @@
+from threading import Lock
+from unittest import mock
+
 import pytest
-from backend.services.video_inference import aggregate_video_predictions
+import torch
+from PIL import Image
+
+from backend.services.detector import FaceDetection
+from backend.services.inference import CLASS_TO_IDX, DeepfakeDetector
+from backend.services.video_inference import (
+    FullImageInferenceError,
+    aggregate_video_predictions,
+    analyze_video,
+    normalize_predictions_for_aggregation,
+    predict_video_frames,
+)
+from backend.services.video_processor import (
+    ExtractedVideoFrame,
+    VideoExtractionResult,
+    VideoMetadata,
+)
 
 
 def test_video_aggregation_authentic():
@@ -275,3 +294,326 @@ def test_video_aggregation_invalid_configuration(
 def test_video_aggregation_rejects_inconsistent_frames(invalid_frame):
     with pytest.raises(ValueError):
         aggregate_video_predictions([invalid_frame])
+
+
+def _make_extraction_result(
+    frame_count=4,
+    requested_count=None,
+    timestamps_available=True,
+):
+    requested = frame_count if requested_count is None else requested_count
+    dropped = requested - frame_count
+    frames = tuple(
+        ExtractedVideoFrame(
+            frame_index=index * 2,
+            image=Image.new("RGB", (32, 32), (10 * index, 20, 30)),
+            timestamp_seconds=(round((index * 2) / 10.0, 3) if timestamps_available else None),
+        )
+        for index in range(frame_count)
+    )
+    warning_codes = []
+    if dropped > 0:
+        warning_codes.append("partial_video_decode")
+    if not timestamps_available:
+        warning_codes.append("frame_timestamps_unavailable")
+
+    return VideoExtractionResult(
+        metadata=VideoMetadata(
+            fps=10.0,
+            frame_count=max(requested * 2, 1),
+            duration_seconds=round(max(requested * 2, 1) / 10.0, 3),
+            width=32,
+            height=32,
+        ),
+        frames=frames,
+        requested_frame_count=requested,
+        decoded_frame_count=frame_count,
+        dropped_frame_count=dropped,
+        is_partially_decoded=dropped > 0,
+        timestamps_available=timestamps_available,
+        warning_codes=tuple(warning_codes),
+    )
+
+
+def _frame_view_payload(
+    *,
+    full_fake=0.2,
+    face_detected=True,
+    face_status="detected",
+    face_prediction="real",
+    face_fake=0.15,
+    status="success",
+    warning_codes=None,
+):
+    full_pred = "fake" if full_fake >= 0.5 else "real"
+    return {
+        "status": status,
+        "model": "experiment9",
+        "device": "cpu",
+        "prediction": full_pred,
+        "full_image": {
+            "prediction": full_pred,
+            "fake_probability": full_fake,
+            "real_probability": round(1.0 - full_fake, 6),
+        },
+        "face_detection": {
+            "status": face_status,
+            "face_detected": face_detected,
+        },
+        "face_analysis": {
+            "status": face_status,
+            "face_detected": face_detected,
+            "prediction": face_prediction,
+            "fake_probability": face_fake,
+            "real_probability": (
+                round(1.0 - face_fake, 6)
+                if isinstance(face_fake, (int, float)) and not isinstance(face_fake, bool)
+                else None
+            ),
+        },
+        "warning_codes": list(warning_codes or []),
+    }
+
+
+def test_analyze_video_distinguishes_unavailable_detection_from_no_face():
+    extraction = _make_extraction_result(frame_count=4)
+    detector = mock.Mock()
+    detector.model_name = "experiment9"
+    detector.device = "cpu"
+    detector.predict_image_views.return_value = _frame_view_payload(
+        full_fake=0.25,
+        face_detected=None,
+        face_status="unavailable",
+        face_prediction=None,
+        face_fake=None,
+        status="partial",
+        warning_codes=["face_detection_unavailable"],
+    )
+
+    with mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        result = analyze_video("dummy.mp4", detector)
+
+    assert result["status"] == "partial"
+    assert result["verdict"] == "INCONCLUSIVE"
+    assert result["scores"]["mean_full_image_fake_score"] == 0.25
+    assert result["scores"]["mean_face_fake_score"] is None
+    assert result["frame_statistics"]["frames_analyzed"] == 4
+    assert result["frame_statistics"]["faces_detected"] == 0
+    assert result["frame_statistics"]["frames_without_face"] == 0
+    assert result["frame_statistics"]["frames_face_detection_unavailable"] == 4
+    assert "face_detection_unavailable" in result["warning_codes"]
+    assert "no_faces_detected" not in result["warning_codes"]
+    assert all(frame["face_detected"] is None for frame in result["frames"])
+    assert all(
+        frame["face_detection_status"] == "unavailable"
+        for frame in result["frames"]
+    )
+
+
+def test_analyze_video_handles_face_detected_without_valid_prediction():
+    extraction = _make_extraction_result(frame_count=4)
+    detector = mock.Mock()
+    detector.model_name = "experiment9"
+    detector.device = "cpu"
+    detector.predict_image_views.side_effect = [
+        _frame_view_payload(
+            full_fake=0.30,
+            face_detected=True,
+            face_status="detected",
+            face_prediction=None,
+            face_fake=None,
+        ),
+        _frame_view_payload(
+            full_fake=0.30,
+            face_detected=True,
+            face_status="detected",
+            face_prediction="fake",
+            face_fake=float("nan"),
+        ),
+        _frame_view_payload(
+            full_fake=0.30,
+            face_detected=True,
+            face_status="detected",
+            face_prediction="real",
+            face_fake=0.10,
+        ),
+        _frame_view_payload(
+            full_fake=0.30,
+            face_detected=True,
+            face_status="detected",
+            face_prediction="real",
+            face_fake=0.20,
+        ),
+    ]
+
+    with mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        result = analyze_video("dummy.mp4", detector)
+
+    assert result["status"] == "partial"
+    assert result["verdict"] == "LIKELY_AUTHENTIC"
+    assert result["scores"]["mean_face_fake_score"] == 0.15
+    assert result["frame_statistics"]["faces_detected"] == 4
+    assert result["frame_statistics"]["usable_face_predictions"] == 2
+    assert result["frame_statistics"]["frames_face_inference_failed"] == 2
+    assert result["frame_statistics"]["face_coverage"] == 0.5
+    assert "face_inference_failed" in result["warning_codes"]
+    assert result["frames"][0]["face_detected"] is True
+    assert result["frames"][0]["face_analysis_status"] == "failed"
+    assert result["frames"][0]["usable_face_prediction"] is False
+
+
+def test_analyze_video_isolates_face_crop_runtime_failure_on_real_detector():
+    extraction = _make_extraction_result(frame_count=2)
+    detector = DeepfakeDetector.__new__(DeepfakeDetector)
+    detector.device = torch.device("cpu")
+    detector.class_to_idx = CLASS_TO_IDX.copy()
+    detector.idx_to_class = {index: label for label, index in CLASS_TO_IDX.items()}
+    detector.model_name = "experiment9"
+    detector._inference_lock = Lock()
+
+    face_image = Image.new("RGB", (24, 24), (100, 120, 140))
+
+    def fake_predict_probabilities(image):
+        if image.size == (24, 24):
+            raise RuntimeError("face crop tensor failed")
+        return [0.2, 0.8]
+
+    with mock.patch.object(
+        detector,
+        "_predict_probabilities",
+        side_effect=fake_predict_probabilities,
+    ), mock.patch(
+        "backend.services.inference.detect_largest_face",
+        return_value=FaceDetection(face_image, 1, (0, 0, 24, 24), 0),
+    ), mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        result = analyze_video("dummy.mp4", detector)
+
+    assert result["status"] == "partial"
+    assert result["verdict"] == "INCONCLUSIVE"
+    assert result["scores"]["mean_full_image_fake_score"] == 0.2
+    assert result["scores"]["mean_face_fake_score"] is None
+    assert result["frame_statistics"]["faces_detected"] == 2
+    assert result["frame_statistics"]["frames_face_inference_failed"] == 2
+    assert result["frame_statistics"]["frames_without_face"] == 0
+    assert "face_inference_failed" in result["warning_codes"]
+
+
+def test_analyze_video_raises_full_image_inference_error_on_full_image_failure():
+    extraction = _make_extraction_result(frame_count=2)
+    detector = mock.Mock()
+    detector.predict_image_views.side_effect = RuntimeError("full image model crash")
+
+    with mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        with pytest.raises(FullImageInferenceError):
+            analyze_video("dummy.mp4", detector)
+
+
+def test_analyze_video_reports_partial_decode_coverage_accurately():
+    extraction = _make_extraction_result(
+        frame_count=4,
+        requested_count=16,
+        timestamps_available=False,
+    )
+    detector = mock.Mock()
+    detector.model_name = "experiment9"
+    detector.device = "cpu"
+    detector.predict_image_views.side_effect = [
+        _frame_view_payload(full_fake=0.8, face_detected=True, face_fake=0.9, face_prediction="fake"),
+        _frame_view_payload(full_fake=0.7, face_detected=True, face_fake=0.8, face_prediction="fake"),
+        _frame_view_payload(full_fake=0.2, face_detected=False, face_status="no_face", face_prediction=None, face_fake=None),
+        _frame_view_payload(full_fake=0.3, face_detected=False, face_status="no_face", face_prediction=None, face_fake=None),
+    ]
+
+    with mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        result = analyze_video("dummy.mp4", detector)
+
+    assert result["status"] == "partial"
+    assert result["verdict"] == "POTENTIALLY_MANIPULATED"
+    assert result["frame_statistics"]["frames_requested"] == 16
+    assert result["frame_statistics"]["frames_analyzed"] == 4
+    assert result["frame_statistics"]["frames_dropped"] == 12
+    assert result["frame_statistics"]["face_coverage"] == 0.5
+    assert result["metadata"]["timestamps_available"] is False
+    assert all(frame["timestamp_seconds"] is None for frame in result["frames"])
+    assert "partial_video_decode" in result["warning_codes"]
+    assert "frame_timestamps_unavailable" in result["warning_codes"]
+
+
+def test_predict_video_frames_and_normalize_preserve_strict_aggregation():
+    extraction = _make_extraction_result(frame_count=2, timestamps_available=True)
+    detector = mock.Mock()
+    detector.predict_image_views.side_effect = [
+        _frame_view_payload(
+            full_fake=0.4,
+            face_detected=None,
+            face_status="unavailable",
+            face_prediction=None,
+            face_fake=None,
+            status="partial",
+            warning_codes=["face_detection_unavailable"],
+        ),
+        _frame_view_payload(
+            full_fake=0.2,
+            face_detected=True,
+            face_status="detected",
+            face_prediction="real",
+            face_fake=0.1,
+        ),
+    ]
+
+    with mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        frames = predict_video_frames("dummy.mp4", detector)
+
+    assert frames[0]["face_detected"] is None
+    assert frames[0]["timestamp_seconds"] == 0.0
+    assert frames[1]["timestamp_seconds"] == 0.2
+
+    with pytest.raises(ValueError):
+        aggregate_video_predictions(frames)
+
+    normalized = normalize_predictions_for_aggregation(frames)
+    summary = aggregate_video_predictions(normalized)
+    assert summary["verdict"] == "LIKELY_AUTHENTIC"
+    assert summary["faces_detected"] == 1
+    assert summary["face_coverage"] == 0.5
+
+
+def test_standard_detector_does_not_retry_failed_full_image_inference():
+    extraction = _make_extraction_result(frame_count=1)
+    detector = DeepfakeDetector.__new__(DeepfakeDetector)
+    detector.device = torch.device("cpu")
+    detector.class_to_idx = CLASS_TO_IDX.copy()
+    detector.idx_to_class = {index: label for label, index in CLASS_TO_IDX.items()}
+    detector.model_name = "experiment9"
+    detector._inference_lock = Lock()
+
+    with mock.patch.object(
+        detector,
+        "_predict_probabilities",
+        side_effect=[RuntimeError("transient full image error"), [0.1, 0.9]],
+    ) as predict_probs, mock.patch(
+        "backend.services.video_inference.extract_video_frames_with_metadata",
+        return_value=extraction,
+    ):
+        with pytest.raises(FullImageInferenceError):
+            analyze_video("dummy.mp4", detector)
+
+    assert predict_probs.call_count == 1
