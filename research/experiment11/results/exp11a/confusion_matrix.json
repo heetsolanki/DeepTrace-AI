@@ -1,0 +1,16 @@
+{
+  "rows_true_columns_predicted": [
+    "fake",
+    "real"
+  ],
+  "exp11_ff_val": [
+    [
+      91,
+      29
+    ],
+    [
+      15,
+      25
+    ]
+  ]
+}

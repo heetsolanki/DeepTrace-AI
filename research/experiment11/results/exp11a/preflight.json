@@ -1,0 +1,123 @@
+{
+  "counts": {
+    "ff_train": {
+      "videos": 640,
+      "decoded": 7680,
+      "crops": 7667
+    },
+    "ff_val": {
+      "videos": 160,
+      "decoded": 2560,
+      "crops": 2560
+    },
+    "monitor": {
+      "videos": 75,
+      "decoded": 1200,
+      "crops": 1200
+    },
+    "legacy_train": {
+      "crops": 11885
+    },
+    "legacy_valid": {
+      "crops": 1589
+    }
+  },
+  "ff_train_components": 80,
+  "ff_val_components": 20,
+  "adaptation_component_overlap": 0,
+  "cross_partition_content_overlap": 0,
+  "parent_training_eligible_ff_val_videos": 148,
+  "manifest_sha256": {
+    "ff_c23_train_videos": "e34c32101af867b78e91452c2a48d133ce98e0f2eb6225c9273223399318166a",
+    "ff_c23_val_videos": "5ad72db07e7d356e5f3eb081847218ed4659eb9e66fe1b13cc0e221ff536d0a4",
+    "ff_c23_train_frames": "b2a857b7f9e8264d5f030f35f658e2f330041f57617a10f87cbeaa25d5c96ad6",
+    "ff_c23_val_frames": "b117a22db329037cab673ea196af854a43815fc172c145b3256a0b5f7d1657ed",
+    "celeb_monitor_videos": "b39dae78516c40a0b58a2fa86d3ccb2d1685feaaf93baebf5ef504da21abe09d",
+    "celeb_monitor_frames": "02990b93f6770b1df25683480715596e453ab5eab942b27717c401765a441a38",
+    "multigenerator_crop_refs": "a6437fa397379acac939400c875bb188d05b6672d1d6a828c03d1edb18240794"
+  },
+  "protected": {
+    "experiment9_checkpoint": {
+      "path": "models/efficientnet_b0_experiment9_best.pth",
+      "sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+      "verified": true
+    },
+    "experiment10_checkpoint": {
+      "path": "models/efficientnet_b0_experiment10_best.pth",
+      "sha256": "86561948adc4dc3b1fe849a5423b3b5b70ff9bc62152d919d87dddd96b13781b",
+      "verified": true
+    },
+    "experiment10_evaluation": {
+      "path": "research/experiment10_evaluation.json",
+      "sha256": "7cddc06e1908aa443b9e95ae0941aba44d6e33581c356ac8bf65c457bded0819",
+      "verified": true
+    },
+    "yunet_model": {
+      "path": "models/face_detection/yunet.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "verified": true
+    },
+    "ff_c23_sealed_protocol": {
+      "path": "research/video_evaluation/configs/video_eval_e9_sealed_test_v1.json",
+      "sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+      "verified": true
+    },
+    "ff_c23_sealed_manifest": {
+      "path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+      "sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+      "verified": true
+    },
+    "ff_c23_sealed_metrics": {
+      "path": "research/video_evaluation/results/phase3b2_sealed_test_metrics.json",
+      "sha256": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9",
+      "verified": true
+    },
+    "celebdf_frozen_protocol": {
+      "path": "research/video_evaluation/configs/video_eval_e9_celebdf_v2_v1.json",
+      "sha256": "8225686cdd500648c4cd6cd0ab8730e1bd4d8b350de4e5d94d3fb8987312c8ec",
+      "verified": true
+    },
+    "celebdf_test_manifest": {
+      "path": "research/video_evaluation/manifests/celebdf_v2_test_manifest.csv",
+      "sha256": "d8f6298b530e4c614ebd01768a6d6a476d7c3808b4709af908e3188a32e4c0bb",
+      "verified": true
+    },
+    "celebdf_test_metrics": {
+      "path": "research/video_evaluation/results/phase3c2b_celebdf_metrics.json",
+      "sha256": "0da68b62edcb89d126595591ddde96d4a9a46e6bcae9e95716576b2527ee72cc",
+      "verified": true
+    },
+    "ff_c23_splits_csv": {
+      "path": "data/ff_c23_metadata/experiment7_splits.csv",
+      "sha256": "15e5c53c431e2d7da7729a165d4762d9c3afcd284609d98c9a48434f8f0e86be",
+      "verified": true
+    },
+    "multigenerator_manifest": {
+      "path": "data/multigenerator/manifest.csv",
+      "sha256": "0c823713735500e41eb1e796296048bc31f0e9116697698a46e19a06ced41b56",
+      "verified": true
+    }
+  },
+  "additional_protected_sha256": {
+    "research/experiment10_history.csv": "95827a91da5e5421a703b579e37f104824620f0194cadcee25ddf46e5376723f",
+    "research/video_evaluation/results/phase1a_dataset_audit.json": "63f8330e20ba5476c2103ef3cdb4681fa5c8592f2e9b207733786006a4982b6d",
+    "research/video_evaluation/results/phase1b_baseline_metrics.json": "1cee40707304b486c2243f627bb934ea678ea350139545ab7931a7f58fb284a4",
+    "research/video_evaluation/results/phase1b_baseline_report.md": "493f0cf911c5290cfb1ac102dea3141630a5c851427546058a9a1370c3068822",
+    "research/video_evaluation/results/phase2a_aggregation_comparison.csv": "cd39cd669d2b1525bf50f01f83e81d90fcff58f4f3472c1c491fe1b9f17b404b",
+    "research/video_evaluation/results/phase2a_error_analysis.md": "06e92beb317ab9c2ab03f909608d900d60c9db03692247ad1da45fdce8344b97",
+    "research/video_evaluation/results/phase2a_experiment_report.md": "be895166686145a6fd030d43a806b69c1ec04099a44306b9dac34d1e5bc26475",
+    "research/video_evaluation/results/phase2a_summary.json": "ecd7767eb8510076eeedf97009c2001851a476cc950f0c6778a94b15f18e87ce",
+    "research/video_evaluation/results/phase2a_threshold_comparison.csv": "ae049d5e97faf62a97743bc3e8fd34f62bb95fc94c064923005796b7c0e660e5",
+    "research/video_evaluation/results/phase3a_test_preparation_audit.json": "15a61019a778312e3a92fef3750df252c19d407abe05011dc6cef88012fb2e08",
+    "research/video_evaluation/results/phase3b1_acquisition_report.json": "a5eb042c301a45c0dda4b16c08bfb43c7e980692791e4e82e4ab8671a11708d1",
+    "research/video_evaluation/results/phase3b2_sealed_test_metrics.json": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9",
+    "research/video_evaluation/results/phase3b2_sealed_test_report.md": "db4af394f5d6554e3e28962be41f4828fe5279f938618799331e33587d084291",
+    "research/video_evaluation/results/phase3c1_celebdf_preparation_audit.json": "5198ea2afa44ecedd3004b0572cc03ae6f77387fd3ea28e1ae47ea01978af436",
+    "research/video_evaluation/results/phase3c2a_extraction_report.json": "f76a1c2d71bae16bf7735541d6b364de8cbdc56f92cab20cde66220ae25428ef",
+    "research/video_evaluation/results/phase3c2b_celebdf_metrics.json": "0da68b62edcb89d126595591ddde96d4a9a46e6bcae9e95716576b2527ee72cc",
+    "research/video_evaluation/results/phase3c2b_celebdf_report.md": "38c674b24857a13ab0187fcc8794dcdc4282e4a68a6f70580d67ecda40febb92",
+    "research/video_evaluation/results/video_predictions_baseline.csv": "355ad51dfd50c5584eb8dee2177a7fa3d56863c305b3610e4d63991129ad0060",
+    "research/video_evaluation/results/video_predictions_celebdf_v2.csv": "cea59a23f421c5993d54556b8f796cda18f32102334276bd0f36fb8c8a930b21",
+    "research/video_evaluation/results/video_predictions_sealed_test.csv": "b78a86e31acd7c4ffabc3ffac463ac7f4ff388f096a2dc980aa155867ab64658"
+  }
+}

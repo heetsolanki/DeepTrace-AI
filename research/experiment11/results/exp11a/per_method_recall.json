@@ -1,0 +1,22 @@
+{
+  "Deepfakes": {
+    "correct": 33,
+    "total": 40,
+    "recall": 0.825
+  },
+  "FaceShifter": {
+    "correct": 29,
+    "total": 40,
+    "recall": 0.725
+  },
+  "FaceSwap": {
+    "correct": 29,
+    "total": 40,
+    "recall": 0.725
+  },
+  "original": {
+    "correct": 25,
+    "total": 40,
+    "recall": 0.625
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "research_id": "video_eval_e9_baseline",
+  "description": "Baseline video evaluation configuration for Experiment 9 on local FF-C23 validation videos.",
+  "seed": 42,
+  "checkpoint_path": "models/efficientnet_b0_experiment9_best.pth",
+  "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "max_frames": 16,
+  "max_duration_seconds": 60.0,
+  "decision_threshold": 0.5,
+  "min_face_coverage": 0.25,
+  "aggregation_method": "mean_face_fake_score",
+  "probability_type": "uncalibrated_softmax",
+  "allowed_splits": [
+    "val"
+  ],
+  "excluded_splits": [
+    "train",
+    "test"
+  ],
+  "manifest_path": "research/video_evaluation/manifests/ff_c23_val_manifest.csv",
+  "audit_report_path": "research/video_evaluation/results/phase1a_dataset_audit.json"
+}

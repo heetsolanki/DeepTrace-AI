@@ -1,0 +1,96 @@
+{
+  "research_id": "video_eval_e9_baseline",
+  "generated_at_utc": "2026-12-13T03:57:32.429830+00:00",
+  "seed": 42,
+  "checkpoint": {
+    "path": "models/efficientnet_b0_experiment9_best.pth",
+    "sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "class_to_idx": {
+      "fake": 0,
+      "real": 1
+    }
+  },
+  "dataset_audit": {
+    "splits_csv_counts": {
+      "test:Deepfakes": 150,
+      "test:FaceShifter": 150,
+      "test:FaceSwap": 150,
+      "test:original": 150,
+      "train:Deepfakes": 700,
+      "train:FaceShifter": 700,
+      "train:FaceSwap": 700,
+      "train:original": 700,
+      "val:Deepfakes": 150,
+      "val:FaceShifter": 150,
+      "val:FaceSwap": 150,
+      "val:original": 150
+    },
+    "download_manifest_counts": {
+      "train:Deepfakes": 200,
+      "train:FaceShifter": 200,
+      "train:FaceSwap": 200,
+      "train:original": 200,
+      "val:Deepfakes": 40,
+      "val:FaceShifter": 40,
+      "val:FaceSwap": 40,
+      "val:original": 40
+    },
+    "validation_videos_total": 160,
+    "validation_videos_readable": 160,
+    "validation_components": 20,
+    "class_distribution": {
+      "fake": 120,
+      "real": 40
+    },
+    "manipulation_method_distribution": {
+      "Deepfakes": 40,
+      "FaceShifter": 40,
+      "FaceSwap": 40,
+      "original": 40
+    },
+    "manifest_sha256": "d8082c6c655d69b2aa1f69790db71c92f034973f1e38dfcaa9dcf0ad7bb8eaef"
+  },
+  "leakage_and_isolation": {
+    "component_disjoint_across_ff_splits": true,
+    "subject_disjoint_verified": false,
+    "subject_disjoint_note": "FF-C23 original metadata provides no actor or speaker identity IDs; component-disjointness does not establish identity-disjointness.",
+    "sealed_test_split_untouched": true,
+    "image_training_and_selection_overlap": {
+      "e9_val_checkpoint_selection_videos": 145,
+      "e9_val_checkpoint_selection_frames": 702,
+      "e9_ff_train_eligible_frames": 3490,
+      "dataset_v4_overlapping_component_rows": {
+        "development_validation": 800
+      },
+      "multigenerator_manifest_sources": {
+        "ffhq": 3400,
+        "stylegan": 1900,
+        "wiki": 3400,
+        "sd15_dff": 1700,
+        "sd21_kaggle": 1900,
+        "sdxl_hf": 1920
+      },
+      "experiment9_dff_holdout_pairs": 1000,
+      "overlap_assessment": "Validation videos are component-disjoint from E9 FF-C23 training videos, but 145 of 160 validation videos contributed 702 frames to E9 checkpoint selection (development validation). This benchmark measures in-domain validation performance, not unseen generalization."
+    }
+  },
+  "integrity_checks": {
+    "passed": true,
+    "issues": [],
+    "duplicate_video_ids": [],
+    "duplicate_paths": [],
+    "missing_files": [],
+    "unreadable_videos": [],
+    "invalid_labels": [],
+    "checksum_mismatches": [],
+    "non_val_rows": [],
+    "cross_split_component_overlaps": {
+      "train_val": [],
+      "train_test": [],
+      "val_test": []
+    },
+    "manifest_train_component_overlap": [],
+    "manifest_test_component_overlap": [],
+    "local_sealed_test_video_count": 0
+  }
+}

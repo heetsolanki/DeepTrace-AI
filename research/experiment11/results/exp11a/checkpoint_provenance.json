@@ -1,0 +1,11 @@
+{
+  "checkpoint": "research/experiment11/results/exp11a/efficientnet_b0_experiment11_diagnostic.pth",
+  "sha256": "df64b00afe0492d2d5b8765699386371607a717292ae31f630c9ec7d566c4307",
+  "parent_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "epoch": 2,
+  "accepted": false,
+  "epochs_completed": 5,
+  "training_and_validation_seconds": 122.29266979999375,
+  "peak_gpu_mib": 263.02490234375,
+  "stop_reason": "patience"
+}

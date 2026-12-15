@@ -1,0 +1,73 @@
+{
+  "exp11_ff_val": {
+    "n": 160,
+    "accuracy": 0.71875,
+    "balanced_accuracy": 0.6625000000000001,
+    "macro_f1": 0.6497884138333576,
+    "fake_precision": 0.8378378378378378,
+    "fake_recall": 0.775,
+    "fake_f1": 0.8051948051948052,
+    "real_precision": 0.4489795918367347,
+    "real_recall": 0.55,
+    "real_f1": 0.4943820224719101,
+    "roc_auc_fake": 0.786875,
+    "confusion_matrix_true_fake_real_pred_fake_real": [
+      [
+        93,
+        27
+      ],
+      [
+        18,
+        22
+      ]
+    ],
+    "total_videos": 160,
+    "decided": 160,
+    "decision_coverage": 1.0,
+    "per_method_recall": {
+      "Deepfakes": {
+        "correct": 33,
+        "total": 40,
+        "recall": 0.825
+      },
+      "FaceShifter": {
+        "correct": 31,
+        "total": 40,
+        "recall": 0.775
+      },
+      "FaceSwap": {
+        "correct": 29,
+        "total": 40,
+        "recall": 0.725
+      },
+      "original": {
+        "correct": 22,
+        "total": 40,
+        "recall": 0.55
+      }
+    }
+  },
+  "exp11_old_crop_val": {
+    "n": 1589,
+    "accuracy": 0.7728130899937067,
+    "balanced_accuracy": 0.7728379513014274,
+    "macro_f1": 0.7724666878480904,
+    "fake_precision": 0.796448087431694,
+    "fake_recall": 0.7333333333333333,
+    "fake_f1": 0.7635887360838245,
+    "real_precision": 0.7526254375729288,
+    "real_recall": 0.8123425692695214,
+    "real_f1": 0.7813446396123561,
+    "roc_auc_fake": 0.8665906246534545,
+    "confusion_matrix_true_fake_real_pred_fake_real": [
+      [
+        583,
+        212
+      ],
+      [
+        149,
+        645
+      ]
+    ]
+  }
+}

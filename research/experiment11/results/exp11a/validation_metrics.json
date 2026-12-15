@@ -1,0 +1,111 @@
+{
+  "exp11_ff_val": {
+    "n": 160,
+    "accuracy": 0.725,
+    "balanced_accuracy": 0.6916666666666667,
+    "macro_f1": 0.6686123140651479,
+    "fake_precision": 0.8584905660377359,
+    "fake_recall": 0.7583333333333333,
+    "fake_f1": 0.8053097345132744,
+    "real_precision": 0.46296296296296297,
+    "real_recall": 0.625,
+    "real_f1": 0.5319148936170213,
+    "roc_auc_fake": 0.7814583333333334,
+    "confusion_matrix_true_fake_real_pred_fake_real": [
+      [
+        91,
+        29
+      ],
+      [
+        15,
+        25
+      ]
+    ],
+    "total_videos": 160,
+    "decided": 160,
+    "decision_coverage": 1.0,
+    "per_method_recall": {
+      "Deepfakes": {
+        "correct": 33,
+        "total": 40,
+        "recall": 0.825
+      },
+      "FaceShifter": {
+        "correct": 29,
+        "total": 40,
+        "recall": 0.725
+      },
+      "FaceSwap": {
+        "correct": 29,
+        "total": 40,
+        "recall": 0.725
+      },
+      "original": {
+        "correct": 25,
+        "total": 40,
+        "recall": 0.625
+      }
+    }
+  },
+  "exp11_old_crop_val": {
+    "n": 1589,
+    "accuracy": 0.775959723096287,
+    "balanced_accuracy": 0.775988942223912,
+    "macro_f1": 0.7754858723158353,
+    "fake_precision": 0.8044382801664355,
+    "fake_recall": 0.7295597484276729,
+    "fake_f1": 0.7651715039577837,
+    "real_precision": 0.7523041474654378,
+    "real_recall": 0.8224181360201511,
+    "real_f1": 0.7858002406738869,
+    "roc_auc_fake": 0.8719167339955326,
+    "confusion_matrix_true_fake_real_pred_fake_real": [
+      [
+        580,
+        215
+      ],
+      [
+        141,
+        653
+      ]
+    ]
+  },
+  "celeb_dev_monitor": {
+    "n": 75,
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.6388888888888888,
+    "macro_f1": 0.6411483253588517,
+    "fake_precision": 0.7,
+    "fake_recall": 0.7777777777777778,
+    "fake_f1": 0.7368421052631579,
+    "real_precision": 0.6,
+    "real_recall": 0.5,
+    "real_f1": 0.5454545454545454,
+    "roc_auc_fake": 0.7148148148148148,
+    "confusion_matrix_true_fake_real_pred_fake_real": [
+      [
+        35,
+        10
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "total_videos": 75,
+    "decided": 75,
+    "decision_coverage": 1.0,
+    "per_method_recall": {
+      "Celeb-real": {
+        "correct": 15,
+        "total": 30,
+        "recall": 0.5
+      },
+      "Celeb-synthesis": {
+        "correct": 35,
+        "total": 45,
+        "recall": 0.7777777777777778
+      }
+    }
+  }
+}

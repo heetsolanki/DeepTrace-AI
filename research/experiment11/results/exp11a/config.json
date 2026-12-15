@@ -1,0 +1,94 @@
+{
+  "experiment": "11A",
+  "seed": 42,
+  "max_epochs": 10,
+  "patience": 3,
+  "batch_size": 16,
+  "trainable": "features[-2:] and existing classifier; feature BatchNorm running statistics frozen",
+  "architecture": "torchvision EfficientNet-B0, original dropout and two-class linear classifier",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "parent_checkpoint": "models/efficientnet_b0_experiment9_best.pth",
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "feature_lr": 2e-06,
+  "classifier_lr": 2e-05,
+  "scheduler": null,
+  "loss": "face-crop cross entropy",
+  "sampler": "480 draws per domain and class per epoch; shuffled video cycles, distinct crops within epoch",
+  "draws_per_domain_class": 480,
+  "augmentation_in_order": {
+    "jpeg": {
+      "probability": 0.35,
+      "quality_inclusive": [
+        65,
+        95
+      ]
+    },
+    "bilinear_down_then_up": {
+      "probability": 0.35,
+      "scale_uniform": [
+        0.6,
+        0.95
+      ]
+    },
+    "gaussian_blur": {
+      "probability": 0.15,
+      "radius_uniform": [
+        0.2,
+        0.8
+      ]
+    },
+    "horizontal_flip": {
+      "probability": 0.5
+    },
+    "color_jitter": {
+      "probability": 0.5,
+      "brightness": 0.05,
+      "contrast": 0.05,
+      "saturation": 0.03
+    }
+  },
+  "preprocessing": "RGB, bilinear resize to 224x224, production ImageNet normalization",
+  "threshold": 0.5,
+  "min_face_coverage": 0.25,
+  "ff_val_frames_per_video": 16,
+  "selection": "Eligible epochs first, then video balanced accuracy, then fake-positive-class ROC-AUC; retain earlier exact tie",
+  "min_fake_recall": 0.65,
+  "min_real_recall": 0.65,
+  "min_legacy_balanced_accuracy": 0.78,
+  "early_stopping": "Stop after three consecutive epochs without a strict improvement in selection rank",
+  "validation": "float32, no augmentation, video metrics on decided clips and decision coverage on all clips",
+  "monitor": "Once on selected weights after selection; excluded from training and model selection",
+  "parent_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "manifest_sha256": {
+    "ff_c23_train_videos": "e34c32101af867b78e91452c2a48d133ce98e0f2eb6225c9273223399318166a",
+    "ff_c23_val_videos": "5ad72db07e7d356e5f3eb081847218ed4659eb9e66fe1b13cc0e221ff536d0a4",
+    "ff_c23_train_frames": "b2a857b7f9e8264d5f030f35f658e2f330041f57617a10f87cbeaa25d5c96ad6",
+    "ff_c23_val_frames": "b117a22db329037cab673ea196af854a43815fc172c145b3256a0b5f7d1657ed",
+    "celeb_monitor_videos": "b39dae78516c40a0b58a2fa86d3ccb2d1685feaaf93baebf5ef504da21abe09d",
+    "celeb_monitor_frames": "02990b93f6770b1df25683480715596e453ab5eab942b27717c401765a441a38",
+    "multigenerator_crop_refs": "a6437fa397379acac939400c875bb188d05b6672d1d6a828c03d1edb18240794"
+  },
+  "device": "cuda",
+  "cuda_amp": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "deterministic_algorithms": true,
+  "software_versions": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "pillow": "10.2.0",
+    "opencv": "4.10.0",
+    "sklearn": "1.5.2"
+  }
+}

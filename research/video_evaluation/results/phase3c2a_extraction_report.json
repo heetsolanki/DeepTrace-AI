@@ -1,0 +1,142 @@
+{
+  "phase": "Phase 3C-2A",
+  "generated_at_utc": "2026-12-13T16:03:52.406820+00:00",
+  "discovered_archives": [
+    {
+      "filename": "Celeb-DF-v2.zip",
+      "size_bytes": 9952957051,
+      "size_gb": 9.269
+    }
+  ],
+  "archive_inspection": {
+    "archive_filename": "Celeb-DF-v2.zip",
+    "archive_size_bytes": 9952957051,
+    "archive_size_mb": 9491.88,
+    "archive_size_gb": 9.269,
+    "archive_total_entries": 6533,
+    "archive_total_uncompressed_gb": 9.459,
+    "archive_top_level_entry_counts": {
+      "Celeb-real": 591,
+      "Celeb-synthesis": 5640,
+      "List_of_testing_videos.txt": 1,
+      "YouTube-real": 301
+    },
+    "archive_mp4_counts": {
+      "Celeb-real": 590,
+      "Celeb-synthesis": 5639,
+      "YouTube-real": 300
+    },
+    "test_list_source": "archive:Celeb-DF-v2.zip!List_of_testing_videos.txt",
+    "test_list_sha256": "07063d46206e011aef9d1ad8d1854f5b87ae519ba6e452b897cc528c3dcfcdc0",
+    "test_list_video_count": 518,
+    "test_list_label_distribution": {
+      "fake": 340,
+      "real": 178
+    },
+    "test_list_subset_distribution": {
+      "Celeb-real": 108,
+      "Celeb-synthesis": 340,
+      "YouTube-real": 70
+    },
+    "missing_from_archive_count": 0,
+    "selected_uncompressed_bytes": 833142655,
+    "selected_uncompressed_mb": 794.55,
+    "selected_uncompressed_gb": 0.776,
+    "workspace_free_gb": 45.49,
+    "sufficient_disk_for_selective_extraction": true
+  },
+  "extraction_stats": {
+    "extracted_new": 518,
+    "reused_existing": 0,
+    "total_ready": 518
+  },
+  "manifest": {
+    "path": "research/video_evaluation/manifests/celebdf_v2_test_manifest.csv",
+    "sha256": "d8f6298b530e4c614ebd01768a6d6a476d7c3808b4709af908e3188a32e4c0bb",
+    "row_count": 518,
+    "cluster_count": 124
+  },
+  "inventory_path": "data/video_evaluation/manifests/celebdf_v2_acquisition_inventory.json",
+  "inventory_sha256": "d13595260e3d4321041535164fe7810c69ec0535c4360724c6b3bd16a5e3e1e1",
+  "validation": {
+    "verified_count": 518,
+    "missing_count": 0,
+    "missing_videos": [],
+    "corrupt_count": 0,
+    "corrupt_videos": [],
+    "duration_exceeded_60s_count": 0,
+    "duration_exceeded_60s_videos": [],
+    "duplicate_content_group_count": 0,
+    "duplicate_content_groups": {},
+    "total_extracted_bytes": 833125646,
+    "total_extracted_mb": 794.53,
+    "total_extracted_gb": 0.776,
+    "duration_summary_seconds": {
+      "min": 3.5,
+      "max": 21.588,
+      "mean": 12.762
+    },
+    "frame_count_summary": {
+      "min": 105,
+      "max": 639,
+      "mean": 382.72
+    }
+  },
+  "immutable_checks": {
+    "immutable_ff_c23": {
+      "all_verified": true,
+      "artifacts": {
+        "ff_c23_sealed_protocol": {
+          "path": "research/video_evaluation/configs/video_eval_e9_sealed_test_v1.json",
+          "sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+          "immutable_verified": true
+        },
+        "ff_c23_sealed_manifest": {
+          "path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+          "sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+          "immutable_verified": true
+        },
+        "ff_c23_sealed_metrics": {
+          "path": "research/video_evaluation/results/phase3b2_sealed_test_metrics.json",
+          "sha256": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9",
+          "immutable_verified": true
+        }
+      }
+    },
+    "celebdf_protocol_path": "research/video_evaluation/configs/video_eval_e9_celebdf_v2_v1.json",
+    "celebdf_protocol_sha256": "8225686cdd500648c4cd6cd0ab8730e1bd4d8b350de4e5d94d3fb8987312c8ec",
+    "celebdf_protocol_unchanged": true,
+    "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "overlap_audit": {
+    "verified_non_overlap": {
+      "celebdf_video_overlap_in_manifests": [],
+      "celebdf_dataset_dir_present_before_eval": true,
+      "zero_ff_c23_video_overlap": true,
+      "training_sources_observed": {
+        "multigenerator": {
+          "ffhq": 3400,
+          "sd15_dff": 1700,
+          "sd21_kaggle": 1900,
+          "sdxl_hf": 1920,
+          "stylegan": 1900,
+          "wiki": 3400
+        },
+        "finetuning": {
+          "dff_text2img": 5000,
+          "dff_wiki": 5000,
+          "original_fake": 2000,
+          "original_real": 2000
+        },
+        "ff_c23_faces_rows": 4800
+      }
+    },
+    "unverified_overlap_risks": {
+      "subject_identity_overlap_verified": false,
+      "explanation": "Experiment 9 training/selection history includes IMDb-Wiki ('wiki', 'dff_wiki') and FFHQ ('ffhq') still-image face portraits alongside YouTube-sourced FF-C23 clips. Because Celeb-DF v2 uses public-figure interviews without a public-figure identity mapping to IMDb-Wiki, source-video/corpus non-overlap is verified, whereas celebrity identity overlap against static portrait training images cannot be excluded."
+    }
+  },
+  "max_video_duration_limit_seconds": 60.0,
+  "ready_for_phase_3c2b": true
+}
