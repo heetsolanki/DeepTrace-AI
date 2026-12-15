@@ -1,0 +1,87 @@
+{
+  "protocol_version": "video_eval_e9_sealed_test_v1",
+  "research_id": "video_eval_e9_sealed_test_v1",
+  "description": "Frozen independent video evaluation protocol on the component-disjoint FF-C23 sealed test subset (240 videos across 30 complete components).",
+  "seed": 42,
+  "checkpoint_path": "models/efficientnet_b0_experiment9_best.pth",
+  "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "sampling": {
+    "max_frames": 16,
+    "strategy": "uniform_linspace",
+    "max_duration_seconds": 60.0
+  },
+  "face_detection": {
+    "detector": "yunet",
+    "model_path": "models/face_detection/yunet.onnx",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "score_threshold": 0.7,
+    "nms_threshold": 0.3,
+    "top_k": 5000,
+    "selection_policy": "largest_valid_area_then_detector_order",
+    "margin": 0.0
+  },
+  "aggregation": {
+    "method": "mean_face_fake_score",
+    "decision_threshold": 0.5,
+    "min_face_coverage": 0.25,
+    "probability_type": "uncalibrated_softmax"
+  },
+  "metrics": [
+    "decided_accuracy",
+    "decided_balanced_accuracy",
+    "fake_precision",
+    "fake_recall",
+    "fake_f1",
+    "real_precision",
+    "real_recall",
+    "real_f1",
+    "macro_f1",
+    "confusion_matrix",
+    "roc_auc_decided",
+    "roc_auc_all_usable",
+    "decision_coverage",
+    "inconclusive_rate",
+    "end_to_end_correct_rate",
+    "per_method_decided_recall",
+    "component_grouped_bootstrap_ci",
+    "inference_latency_ms"
+  ],
+  "inconclusive_handling": "Exclude INCONCLUSIVE predictions from decided-only metrics (always reporting decided_count / completed_count), count INCONCLUSIVE as not correctly classified in end_to_end_correct_rate, and report inconclusive_rate plus reason breakdown.",
+  "dataset_manifest": {
+    "path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+    "sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+    "expected_video_count": 240,
+    "expected_component_count": 30,
+    "split": "test",
+    "allowed_splits": [
+      "test"
+    ],
+    "excluded_splits": [
+      "train",
+      "val"
+    ]
+  },
+  "acceptance_criteria": {
+    "mandatory_functional": {
+      "completion_rate_min": 1.0,
+      "leakage_violations_max": 0,
+      "decision_coverage_min": 0.9,
+      "mean_latency_ms_max": 3000.0,
+      "p95_latency_ms_max": 6500.0,
+      "probability_type_required": "uncalibrated_softmax"
+    },
+    "aspirational_classification": {
+      "decided_balanced_accuracy_min": 0.68,
+      "decided_balanced_accuracy_strong": 0.72,
+      "decided_fake_recall_min": 0.7,
+      "decided_real_recall_min": 0.65,
+      "roc_auc_decided_min": 0.72,
+      "per_method_recall_floor": 0.5
+    },
+    "governance_note": "Failing aspirational classification targets triggers model/calibration improvement recommendations rather than post-hoc threshold tuning on test."
+  }
+}

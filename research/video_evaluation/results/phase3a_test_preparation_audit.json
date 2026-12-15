@@ -1,0 +1,96 @@
+{
+  "protocol_version": "video_eval_e9_sealed_test_v1",
+  "generated_at_utc": "2026-12-13T06:34:08.583549+00:00",
+  "seed": 42,
+  "sealed_pool_audit": {
+    "total_test_components": 75,
+    "complete_test_components": 75,
+    "incomplete_test_components": [],
+    "total_test_videos": 600,
+    "test_class_distribution": {
+      "FAKE": 450,
+      "REAL": 150
+    },
+    "test_category_distribution": {
+      "Deepfakes": 150,
+      "FaceShifter": 150,
+      "FaceSwap": 150,
+      "original": 150
+    },
+    "total_test_size_mb": 1086.77,
+    "test_frame_count_min": 296,
+    "test_frame_count_max": 1385,
+    "isolation_checks": {
+      "component_overlap_train_test": [],
+      "component_overlap_val_test": [],
+      "source_video_id_overlap_train_test": [],
+      "source_video_id_overlap_val_test": [],
+      "download_manifest_test_rows": 0,
+      "download_manifest_test_component_overlap": [],
+      "e9_faces_csv_test_overlap": 0,
+      "dataset_v4_test_component_overlap": 0,
+      "label_mismatches": []
+    },
+    "subject_disjoint_verified": false,
+    "subject_disjoint_note": "FF-C23 original metadata includes no actor or speaker identity IDs; component- and source-video-ID disjointness are verified, while cross-clip actor identity overlap cannot be excluded from metadata alone."
+  },
+  "selected_subset": {
+    "selected_components_count": 30,
+    "selected_component_ids": [
+      "004_982",
+      "015_919",
+      "018_019",
+      "020_344",
+      "062_066",
+      "075_977",
+      "083_213",
+      "099_295",
+      "115_939",
+      "154_386",
+      "219_220",
+      "274_412",
+      "293_296",
+      "302_323",
+      "317_359",
+      "357_432",
+      "385_414",
+      "397_602",
+      "479_706",
+      "520_542",
+      "532_544",
+      "641_662",
+      "713_726",
+      "834_852",
+      "858_861",
+      "879_963",
+      "929_962",
+      "948_965",
+      "957_959",
+      "980_992"
+    ],
+    "selected_videos_count": 240,
+    "class_distribution": {
+      "fake": 180,
+      "real": 60
+    },
+    "manipulation_method_distribution": {
+      "Deepfakes": 60,
+      "FaceShifter": 60,
+      "FaceSwap": 60,
+      "original": 60
+    },
+    "estimated_download_size_mb": 530.34,
+    "estimated_download_size_gb": 0.518,
+    "availability_distribution": {
+      "not_downloaded": 240
+    },
+    "manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651"
+  },
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "manifest_video_count": 240,
+    "manifest_component_count": 30,
+    "manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651"
+  }
+}

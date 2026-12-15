@@ -1,0 +1,591 @@
+{
+  "run_id": "video_eval_e9_celebdf_v2_v1_20261213T161911Z_8024083c",
+  "protocol_version": "video_eval_e9_celebdf_v2_v1",
+  "generated_at_utc": "2026-12-13T16:26:11.773385+00:00",
+  "dataset_classification": "cross_domain_official_celebdf_v2_test_split",
+  "checksums": {
+    "protocol_sha256": "8225686cdd500648c4cd6cd0ab8730e1bd4d8b350de4e5d94d3fb8987312c8ec",
+    "manifest_sha256": "d8f6298b530e4c614ebd01768a6d6a476d7c3808b4709af908e3188a32e4c0bb",
+    "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "inventory_sha256": "d13595260e3d4321041535164fe7810c69ec0535c4360724c6b3bd16a5e3e1e1"
+  },
+  "immutable_ff_c23_verification": {
+    "all_verified": true,
+    "artifacts": {
+      "ff_c23_sealed_protocol": {
+        "path": "research/video_evaluation/configs/video_eval_e9_sealed_test_v1.json",
+        "sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+        "immutable_verified": true
+      },
+      "ff_c23_sealed_manifest": {
+        "path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+        "sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+        "immutable_verified": true
+      },
+      "ff_c23_sealed_metrics": {
+        "path": "research/video_evaluation/results/phase3b2_sealed_test_metrics.json",
+        "sha256": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9",
+        "immutable_verified": true
+      }
+    }
+  },
+  "overlap_audit": {
+    "verified_non_overlap": {
+      "celebdf_video_overlap_in_manifests": [],
+      "celebdf_dataset_dir_present_before_eval": true,
+      "zero_ff_c23_video_overlap": true,
+      "training_sources_observed": {
+        "multigenerator": {
+          "ffhq": 3400,
+          "sd15_dff": 1700,
+          "sd21_kaggle": 1900,
+          "sdxl_hf": 1920,
+          "stylegan": 1900,
+          "wiki": 3400
+        },
+        "finetuning": {
+          "dff_text2img": 5000,
+          "dff_wiki": 5000,
+          "original_fake": 2000,
+          "original_real": 2000
+        },
+        "ff_c23_faces_rows": 4800
+      }
+    },
+    "unverified_overlap_risks": {
+      "subject_identity_overlap_verified": false,
+      "explanation": "Experiment 9 training/selection history includes IMDb-Wiki ('wiki', 'dff_wiki') and FFHQ ('ffhq') still-image face portraits alongside YouTube-sourced FF-C23 clips. Because Celeb-DF v2 uses public-figure interviews without a public-figure identity mapping to IMDb-Wiki, source-video/corpus non-overlap is verified, whereas celebrity identity overlap against static portrait training images cannot be excluded."
+    }
+  },
+  "protocol": {
+    "protocol_version": "video_eval_e9_celebdf_v2_v1",
+    "research_id": "video_eval_e9_celebdf_v2_v1",
+    "description": "Pre-registered zero-shot cross-domain video evaluation of Experiment 9 on the official Celeb-DF v2 test split (List_of_testing_videos.txt) using unchanged production analyze_video() parameters.",
+    "benchmark": {
+      "dataset_name": "Celeb-DF-v2",
+      "citation": "Li et al., CVPR 2020 (Celeb-DF: A Large-scale Challenging Dataset for DeepFake Forensics)",
+      "official_repository": "https://github.com/yuezunli/celeb-deepfakeforensics",
+      "access_gate": "Official Google/Tencent request form linked from yuezunli/celeb-deepfakeforensics and acceptance of Terms to Use Celeb-DF.",
+      "expected_test_list_file": "data/celeb_df_v2/List_of_testing_videos.txt",
+      "documented_official_test_counts": {
+        "total": 518,
+        "real": 178,
+        "fake": 340
+      },
+      "label_convention_in_test_list": {
+        "1": "real (Celeb-real or YouTube-real)",
+        "0": "fake (Celeb-synthesis)"
+      },
+      "selective_acquisition_supported": false,
+      "estimated_archive_download_gb": "9.3 - 15.0"
+    },
+    "seed": 42,
+    "checkpoint_path": "models/efficientnet_b0_experiment9_best.pth",
+    "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "class_to_idx": {
+      "fake": 0,
+      "real": 1
+    },
+    "sampling": {
+      "max_frames": 16,
+      "strategy": "uniform_linspace",
+      "max_duration_seconds": 60.0,
+      "over_limit_duration_policy": "Enforce unchanged 60.0s video_processor limit; record any rejected >60s clip explicitly in failed_or_excluded_videos without truncating or altering production rules."
+    },
+    "face_detection": {
+      "detector": "yunet",
+      "model_path": "models/face_detection/yunet.onnx",
+      "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "score_threshold": 0.7,
+      "nms_threshold": 0.3,
+      "top_k": 5000,
+      "selection_policy": "largest_valid_area_then_detector_order",
+      "margin": 0.0
+    },
+    "aggregation": {
+      "method": "mean_face_fake_score",
+      "decision_threshold": 0.5,
+      "min_face_coverage": 0.25,
+      "probability_type": "uncalibrated_softmax"
+    },
+    "grouping": {
+      "primary_cluster_key": "cluster_id",
+      "primary_cluster_definition": "target_subject_id ('celeb:idX') for Celeb-real and Celeb-synthesis clips so swapped fakes sharing a target celebrity stay grouped with that target's real clips without collapsing the entire multi-celebrity swap graph into a single component; individual clip ID ('yt:<stem>') for YouTube-real clips.",
+      "secondary_sensitivity_keys": [
+        "target_clip_id",
+        "source_subset"
+      ],
+      "bootstrap_replicates": 2000,
+      "bootstrap_seed": 42
+    },
+    "metrics": [
+      "decided_accuracy",
+      "decided_balanced_accuracy",
+      "fake_precision",
+      "fake_recall",
+      "fake_f1",
+      "real_precision",
+      "real_recall",
+      "real_f1",
+      "macro_f1",
+      "confusion_matrix",
+      "roc_auc_decided",
+      "roc_auc_all_usable",
+      "roc_auc_full_image_diagnostic",
+      "decision_coverage",
+      "inconclusive_rate",
+      "end_to_end_correct_rate",
+      "per_subset_recall_celeb_real_youtube_real_celeb_synthesis",
+      "cluster_grouped_bootstrap_ci",
+      "inference_latency_ms"
+    ],
+    "inconclusive_handling": "Exclude INCONCLUSIVE predictions from decided-only metrics (always reporting decided_count / completed_count), count INCONCLUSIVE as not correctly classified in end_to_end_correct_rate, and report inconclusive_rate plus reason breakdown.",
+    "acceptance_criteria": {
+      "mandatory_functional": {
+        "completion_rate_min": 1.0,
+        "leakage_violations_max": 0,
+        "decision_coverage_min": 0.9,
+        "mean_latency_ms_max": 3000.0,
+        "p95_latency_ms_max": 6500.0,
+        "probability_type_required": "uncalibrated_softmax",
+        "ff_c23_sealed_results_immutable": true
+      },
+      "cross_domain_transfer_targets": {
+        "roc_auc_decided_viable_min": 0.65,
+        "roc_auc_decided_strong_min": 0.7,
+        "decided_balanced_accuracy_viable_min": 0.6,
+        "decided_balanced_accuracy_strong_min": 0.65,
+        "decided_fake_recall_min": 0.55,
+        "decided_real_recall_min": 0.55,
+        "per_subset_recall_floor": 0.45
+      },
+      "governance_note": "Pre-registered targets distinguish mandatory pipeline integrity/latency gates from interpretive zero-shot cross-domain transfer benchmarks. Failing transfer targets informs domain-shift reporting and future video-domain adaptation rather than post-hoc threshold tuning on test."
+    },
+    "immutable_references": {
+      "ff_c23_sealed_protocol_path": "research/video_evaluation/configs/video_eval_e9_sealed_test_v1.json",
+      "ff_c23_sealed_protocol_sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+      "ff_c23_sealed_manifest_path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+      "ff_c23_sealed_manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+      "ff_c23_sealed_metrics_path": "research/video_evaluation/results/phase3b2_sealed_test_metrics.json",
+      "ff_c23_sealed_metrics_sha256": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9"
+    }
+  },
+  "cache_path": "data/video_evaluation/caches/video_eval_e9_celebdf_v2_v1_frames.jsonl",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cu121",
+    "opencv": "4.10.0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "detector_device": "cuda",
+    "model_name": "experiment9"
+  },
+  "metrics": {
+    "counts": {
+      "total_videos_attempted": 518,
+      "videos_completed": 518,
+      "videos_failed": 0,
+      "decided_count": 518,
+      "inconclusive_count": 0,
+      "decision_coverage": 1.0,
+      "inconclusive_rate": 0.0
+    },
+    "decided_metrics": {
+      "denominator": 518,
+      "total_completed_denominator": 518,
+      "class_counts_true": {
+        "fake": 340,
+        "real": 178
+      },
+      "accuracy": 0.6467181467181468,
+      "balanced_accuracy": 0.5555518836748182,
+      "macro_f1": 0.5491217305689131,
+      "fake_precision": 0.6873508353221957,
+      "fake_recall": 0.8470588235294118,
+      "fake_f1": 0.758893280632411,
+      "real_precision": 0.47474747474747475,
+      "real_recall": 0.2640449438202247,
+      "real_f1": 0.33935018050541516,
+      "confusion_matrix_rows_true_fake_real_cols_pred_fake_real": [
+        [
+          288,
+          52
+        ],
+        [
+          131,
+          47
+        ]
+      ]
+    },
+    "end_to_end_metrics": {
+      "completed_denominator": 518,
+      "attempted_denominator": 518,
+      "correct_decisions": 335,
+      "correct_decision_rate_completed": 0.6467181467181468,
+      "correct_decision_rate_attempted": 0.6467181467181468,
+      "effective_fake_recall": 0.8470588235294118,
+      "effective_real_recall": 0.2640449438202247,
+      "effective_balanced_correct_rate": 0.5555518836748182
+    },
+    "roc_auc": {
+      "decided_face_score": {
+        "roc_auc_fake": 0.5811054196959683,
+        "valid": true,
+        "n": 518,
+        "n_fake": 340,
+        "n_real": 178
+      },
+      "all_usable_face_score": {
+        "roc_auc_fake": 0.5811054196959683,
+        "valid": true,
+        "n": 518,
+        "n_fake": 340,
+        "n_real": 178
+      },
+      "all_full_image_score": {
+        "roc_auc_fake": 0.4569563780568407,
+        "valid": true,
+        "n": 518,
+        "n_fake": 340,
+        "n_real": 178
+      }
+    },
+    "per_method": {
+      "Celeb-real": {
+        "binary_label": 1,
+        "label_name": "real",
+        "total": 108,
+        "completed": 108,
+        "failed": 0,
+        "decided": 108,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 31,
+        "decided_recall": 0.28703703703703703,
+        "decided_denominator": 108,
+        "end_to_end_recall": 0.28703703703703703,
+        "end_to_end_denominator": 108,
+        "mean_face_fake_score": 0.5653944444444444,
+        "mean_full_image_fake_score": 0.42768981481481483,
+        "mean_face_coverage": 0.9982638888888888
+      },
+      "Celeb-synthesis": {
+        "binary_label": 0,
+        "label_name": "fake",
+        "total": 340,
+        "completed": 340,
+        "failed": 0,
+        "decided": 340,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 288,
+        "decided_recall": 0.8470588235294118,
+        "decided_denominator": 340,
+        "end_to_end_recall": 0.8470588235294118,
+        "end_to_end_denominator": 340,
+        "mean_face_fake_score": 0.607430294117647,
+        "mean_full_image_fake_score": 0.41919,
+        "mean_face_coverage": 1.0
+      },
+      "YouTube-real": {
+        "binary_label": 1,
+        "label_name": "real",
+        "total": 70,
+        "completed": 70,
+        "failed": 0,
+        "decided": 70,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 16,
+        "decided_recall": 0.22857142857142856,
+        "decided_denominator": 70,
+        "end_to_end_recall": 0.22857142857142856,
+        "end_to_end_denominator": 70,
+        "mean_face_fake_score": 0.5717614285714285,
+        "mean_full_image_fake_score": 0.4946042857142857,
+        "mean_face_coverage": 1.0
+      }
+    },
+    "coverage_and_reliability": {
+      "mean_frames_requested": 16,
+      "mean_frames_analyzed": 16,
+      "mean_usable_face_predictions": 15.994208494208495,
+      "mean_face_coverage": 0.9996380308880309,
+      "median_face_coverage": 1.0,
+      "min_face_coverage": 0.9375,
+      "max_face_coverage": 1.0,
+      "partial_decode_videos": 0,
+      "partial_decode_rate": 0.0,
+      "videos_with_face_detection_unavailable": 0,
+      "face_detection_unavailable_rate": 0.0,
+      "videos_with_face_inference_failed": 0,
+      "face_inference_failed_rate": 0.0,
+      "full_vs_face_disagreements_on_decided": 281,
+      "inconclusive_reasons": {},
+      "warning_code_video_counts": {
+        "partial_face_coverage": 3
+      }
+    },
+    "latency": {
+      "n_timed_videos": 518,
+      "mean_ms": 781.745,
+      "median_ms": 679.144,
+      "p95_ms": 1111.616,
+      "min_ms": 494.431,
+      "max_ms": 1284.635,
+      "total_inference_seconds": 404.944
+    },
+    "failed_videos": []
+  },
+  "per_subset": {
+    "Celeb-real": {
+      "binary_label": 1,
+      "label_name": "real",
+      "total": 108,
+      "completed": 108,
+      "failed": 0,
+      "decided": 108,
+      "inconclusive": 0,
+      "inconclusive_rate": 0.0,
+      "correct_decided": 31,
+      "decided_recall": 0.28703703703703703,
+      "decided_denominator": 108,
+      "end_to_end_recall": 0.28703703703703703,
+      "end_to_end_denominator": 108,
+      "mean_face_fake_score": 0.5653944444444444,
+      "mean_full_image_fake_score": 0.42768981481481483,
+      "mean_face_coverage": 0.9982638888888888
+    },
+    "Celeb-synthesis": {
+      "binary_label": 0,
+      "label_name": "fake",
+      "total": 340,
+      "completed": 340,
+      "failed": 0,
+      "decided": 340,
+      "inconclusive": 0,
+      "inconclusive_rate": 0.0,
+      "correct_decided": 288,
+      "decided_recall": 0.8470588235294118,
+      "decided_denominator": 340,
+      "end_to_end_recall": 0.8470588235294118,
+      "end_to_end_denominator": 340,
+      "mean_face_fake_score": 0.607430294117647,
+      "mean_full_image_fake_score": 0.41919,
+      "mean_face_coverage": 1.0
+    },
+    "YouTube-real": {
+      "binary_label": 1,
+      "label_name": "real",
+      "total": 70,
+      "completed": 70,
+      "failed": 0,
+      "decided": 70,
+      "inconclusive": 0,
+      "inconclusive_rate": 0.0,
+      "correct_decided": 16,
+      "decided_recall": 0.22857142857142856,
+      "decided_denominator": 70,
+      "end_to_end_recall": 0.22857142857142856,
+      "end_to_end_denominator": 70,
+      "mean_face_fake_score": 0.5717614285714285,
+      "mean_full_image_fake_score": 0.4946042857142857,
+      "mean_face_coverage": 1.0
+    }
+  },
+  "confusion_matrix_with_inconclusive": [
+    [
+      288,
+      52,
+      0
+    ],
+    [
+      131,
+      47,
+      0
+    ]
+  ],
+  "bootstrap_cis": {
+    "n_components": 124,
+    "n_replicates": 2000,
+    "seed": 42,
+    "metrics": {
+      "decided_balanced_accuracy": {
+        "n_valid": 2000,
+        "mean": 0.5555609470670198,
+        "ci_low": 0.522578902905321,
+        "ci_high": 0.5905029426462249
+      },
+      "decided_accuracy": {
+        "n_valid": 2000,
+        "mean": 0.644577240384646,
+        "ci_low": 0.5922388234884974,
+        "ci_high": 0.6915446721098341
+      },
+      "decided_fake_recall": {
+        "n_valid": 2000,
+        "mean": 0.8480491236133306,
+        "ci_low": 0.7994644853318831,
+        "ci_high": 0.8980972601354766
+      },
+      "decided_real_recall": {
+        "n_valid": 2000,
+        "mean": 0.26307277052070877,
+        "ci_low": 0.2,
+        "ci_high": 0.32759099616858234
+      },
+      "macro_f1": {
+        "n_valid": 2000,
+        "mean": 0.5473963705388939,
+        "ci_low": 0.5056065766914707,
+        "ci_high": 0.588012325469427
+      },
+      "roc_auc_decided": {
+        "n_valid": 2000,
+        "mean": 0.5821781683330933,
+        "ci_low": 0.5262644047088274,
+        "ci_high": 0.6402355210087128
+      },
+      "decision_coverage": {
+        "n_valid": 2000,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "end_to_end_correct_rate": {
+        "n_valid": 2000,
+        "mean": 0.644577240384646,
+        "ci_low": 0.5922388234884974,
+        "ci_high": 0.6915446721098341
+      }
+    },
+    "cluster_key": "cluster_id",
+    "independence_disclaimer": "Target-subject clustering ('celeb:idX' for Celeb-real + Celeb-synthesis, 'yt:<stem>' for YouTube-real) accounts for same-target-celebrity swap dependency, but does NOT guarantee full statistical independence from shared swapped source identities (source_subject_id) or from potential celebrity overlap with IMDb-Wiki still portraits in Experiment 9 training."
+  },
+  "ff_c23_vs_celebdf_comparison": {
+    "ff_c23_sealed_test_phase3b2": {
+      "completed_videos": 240,
+      "decision_coverage": 0.9958333333333333,
+      "decided_balanced_accuracy": 0.6739292364990689,
+      "decided_accuracy": 0.6443514644351465,
+      "decided_fake_recall": 0.6145251396648045,
+      "decided_real_recall": 0.7333333333333333,
+      "macro_f1": 0.614990997820525,
+      "roc_auc_decided": 0.7270018621973929,
+      "roc_auc_full_image": 0.5164814814814814,
+      "end_to_end_correct_rate": 0.6416666666666667,
+      "mean_latency_ms": 2513.564
+    },
+    "celebdf_v2_phase3c2b": {
+      "completed_videos": 518,
+      "decision_coverage": 1.0,
+      "decided_balanced_accuracy": 0.5555518836748182,
+      "decided_accuracy": 0.6467181467181468,
+      "decided_fake_recall": 0.8470588235294118,
+      "decided_real_recall": 0.2640449438202247,
+      "macro_f1": 0.5491217305689131,
+      "roc_auc_decided": 0.5811054196959683,
+      "roc_auc_full_image": 0.4569563780568407,
+      "end_to_end_correct_rate": 0.6467181467181468,
+      "mean_latency_ms": 781.745
+    },
+    "delta_celebdf_minus_ffc23": {
+      "decision_coverage": 0.004167,
+      "decided_balanced_accuracy": -0.118377,
+      "decided_accuracy": 0.002367,
+      "decided_fake_recall": 0.232534,
+      "decided_real_recall": -0.469288,
+      "macro_f1": -0.065869,
+      "roc_auc_decided": -0.145896,
+      "roc_auc_full_image": -0.059525,
+      "end_to_end_correct_rate": 0.005051,
+      "mean_latency_ms": -1731.819
+    },
+    "comparative_context_note": "FF-C23 sealed test consists of 240 clips (180 fake [75.0%] across Deepfakes/FaceShifter/FaceSwap and 60 real [25.0%]), whereas Celeb-DF v2 consists of 518 YouTube clips (340 fake [65.6%] from Celeb-synthesis and 178 real [34.4%] from Celeb-real + YouTube-real). Raw decided accuracy, F1, and precision depend directly on these different class proportions, while balanced accuracy and ROC-AUC normalize class weighting across domains; differences reflect joint manipulation, codec, resolution, and domain shift rather than a single isolated factor."
+  },
+  "acceptance_results": {
+    "mandatory_functional_passed": true,
+    "mandatory_functional": {
+      "completion_rate": {
+        "required": ">= 1.00",
+        "actual": 1.0,
+        "passed": true
+      },
+      "leakage_violations": {
+        "required": "<= 0",
+        "actual": 0,
+        "passed": true
+      },
+      "decision_coverage": {
+        "required": ">= 0.90",
+        "actual": 1.0,
+        "passed": true
+      },
+      "mean_latency_ms": {
+        "required": "<= 3000.0 ms",
+        "actual": 781.745,
+        "passed": true
+      },
+      "p95_latency_ms": {
+        "required": "<= 6500.0 ms",
+        "actual": 1111.616,
+        "passed": true
+      },
+      "probability_type": {
+        "required": "uncalibrated_softmax",
+        "actual": "uncalibrated_softmax",
+        "passed": true
+      },
+      "ff_c23_sealed_results_immutable": {
+        "required": true,
+        "actual": true,
+        "passed": true
+      }
+    },
+    "cross_domain_transfer_viable_passed": false,
+    "cross_domain_transfer_targets": {
+      "roc_auc_decided_viable": {
+        "target": ">= 0.65",
+        "actual": 0.5811054196959683,
+        "passed": false
+      },
+      "roc_auc_decided_strong": {
+        "target": ">= 0.70",
+        "actual": 0.5811054196959683,
+        "passed": false
+      },
+      "decided_balanced_accuracy_viable": {
+        "target": ">= 0.60",
+        "actual": 0.5555518836748182,
+        "passed": false
+      },
+      "decided_balanced_accuracy_strong": {
+        "target": ">= 0.65",
+        "actual": 0.5555518836748182,
+        "passed": false
+      },
+      "decided_fake_recall": {
+        "target": ">= 0.55",
+        "actual": 0.8470588235294118,
+        "passed": true
+      },
+      "decided_real_recall": {
+        "target": ">= 0.55",
+        "actual": 0.2640449438202247,
+        "passed": false
+      },
+      "per_subset_recall_floor": {
+        "target": ">= 0.45 (all subsets)",
+        "actual": 0.22857142857142856,
+        "per_subset": {
+          "Celeb-real": 0.28703703703703703,
+          "Celeb-synthesis": 0.8470588235294118,
+          "YouTube-real": 0.22857142857142856
+        },
+        "passed": false
+      }
+    }
+  }
+}

@@ -107,7 +107,9 @@ def _resolve_frame_timestamps(
     return [round(float(pos) / 1000.0, 3) for pos in raw_positions], True
 
 
-def get_video_metadata(video_path: str | Path) -> VideoMetadata:
+def get_video_metadata(
+    video_path: str | Path, *, enforce_duration_limit: bool = True
+) -> VideoMetadata:
     """Read and validate basic video metadata."""
     path = _validate_video_path(video_path)
     capture = cv2.VideoCapture(str(path))
@@ -161,7 +163,7 @@ def get_video_metadata(video_path: str | Path) -> VideoMetadata:
 
         duration = frame_count / fps
 
-        if duration > MAX_VIDEO_DURATION:
+        if enforce_duration_limit and duration > MAX_VIDEO_DURATION:
             raise VideoDurationError(
                 "Video exceeds the 60-second limit."
             )
@@ -185,6 +187,8 @@ def get_video_metadata(video_path: str | Path) -> VideoMetadata:
 def extract_video_frames_with_metadata(
     video_path: str | Path,
     max_frames: int = MAX_VIDEO_FRAMES,
+    *,
+    enforce_duration_limit: bool = True,
 ) -> VideoExtractionResult:
     """
     Validate video decodability and extract uniformly sampled RGB frames along
@@ -195,7 +199,7 @@ def extract_video_frames_with_metadata(
             f"max_frames must be between 1 and {MAX_VIDEO_FRAMES}."
         )
 
-    metadata = get_video_metadata(video_path)
+    metadata = get_video_metadata(video_path, enforce_duration_limit=enforce_duration_limit)
     sample_count = min(metadata.frame_count, max_frames)
     frame_indices = np.linspace(
         0, metadata.frame_count - 1, num=sample_count, dtype=int

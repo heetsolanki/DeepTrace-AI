@@ -1,0 +1,42 @@
+{
+  "protocol_version": "video_eval_e9_sealed_test_v1",
+  "generated_at_utc": "2026-12-13T13:57:06.245519+00:00",
+  "source": "official_faceforensics_v3",
+  "authorization_confirmed": false,
+  "verify_only": true,
+  "frozen_validation": {
+    "passed": true,
+    "issues": [],
+    "manifest_video_count": 240,
+    "manifest_component_count": 30,
+    "manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651"
+  },
+  "download_summary": null,
+  "verification_summary": {
+    "all_verified": true,
+    "expected_videos": 240,
+    "verified_valid_videos": 240,
+    "missing_count": 0,
+    "missing_videos": [],
+    "invalid_count": 0,
+    "invalid_videos": [],
+    "duplicate_sha256_groups": {},
+    "total_storage_bytes": 556094614,
+    "total_storage_mb": 530.333,
+    "verified_class_distribution": {
+      "fake": 180,
+      "real": 60
+    },
+    "verified_method_distribution": {
+      "Deepfakes": 60,
+      "FaceShifter": 60,
+      "FaceSwap": 60,
+      "original": 60
+    },
+    "expected_components": 30,
+    "complete_verified_components": 30,
+    "frame_count_deviations_count": 0,
+    "frame_count_deviations": []
+  },
+  "inventory_path": "data/video_evaluation/manifests/ff_c23_test_acquisition_inventory.json"
+}

@@ -1,0 +1,113 @@
+{
+  "protocol_version": "video_eval_e9_celebdf_v2_v1",
+  "research_id": "video_eval_e9_celebdf_v2_v1",
+  "description": "Pre-registered zero-shot cross-domain video evaluation of Experiment 9 on the official Celeb-DF v2 test split (List_of_testing_videos.txt) using unchanged production analyze_video() parameters.",
+  "benchmark": {
+    "dataset_name": "Celeb-DF-v2",
+    "citation": "Li et al., CVPR 2020 (Celeb-DF: A Large-scale Challenging Dataset for DeepFake Forensics)",
+    "official_repository": "https://github.com/yuezunli/celeb-deepfakeforensics",
+    "access_gate": "Official Google/Tencent request form linked from yuezunli/celeb-deepfakeforensics and acceptance of Terms to Use Celeb-DF.",
+    "expected_test_list_file": "data/celeb_df_v2/List_of_testing_videos.txt",
+    "documented_official_test_counts": {
+      "total": 518,
+      "real": 178,
+      "fake": 340
+    },
+    "label_convention_in_test_list": {
+      "1": "real (Celeb-real or YouTube-real)",
+      "0": "fake (Celeb-synthesis)"
+    },
+    "selective_acquisition_supported": false,
+    "estimated_archive_download_gb": "9.3 - 15.0"
+  },
+  "seed": 42,
+  "checkpoint_path": "models/efficientnet_b0_experiment9_best.pth",
+  "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "sampling": {
+    "max_frames": 16,
+    "strategy": "uniform_linspace",
+    "max_duration_seconds": 60.0,
+    "over_limit_duration_policy": "Enforce unchanged 60.0s video_processor limit; record any rejected >60s clip explicitly in failed_or_excluded_videos without truncating or altering production rules."
+  },
+  "face_detection": {
+    "detector": "yunet",
+    "model_path": "models/face_detection/yunet.onnx",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "score_threshold": 0.7,
+    "nms_threshold": 0.3,
+    "top_k": 5000,
+    "selection_policy": "largest_valid_area_then_detector_order",
+    "margin": 0.0
+  },
+  "aggregation": {
+    "method": "mean_face_fake_score",
+    "decision_threshold": 0.5,
+    "min_face_coverage": 0.25,
+    "probability_type": "uncalibrated_softmax"
+  },
+  "grouping": {
+    "primary_cluster_key": "cluster_id",
+    "primary_cluster_definition": "target_subject_id ('celeb:idX') for Celeb-real and Celeb-synthesis clips so swapped fakes sharing a target celebrity stay grouped with that target's real clips without collapsing the entire multi-celebrity swap graph into a single component; individual clip ID ('yt:<stem>') for YouTube-real clips.",
+    "secondary_sensitivity_keys": [
+      "target_clip_id",
+      "source_subset"
+    ],
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42
+  },
+  "metrics": [
+    "decided_accuracy",
+    "decided_balanced_accuracy",
+    "fake_precision",
+    "fake_recall",
+    "fake_f1",
+    "real_precision",
+    "real_recall",
+    "real_f1",
+    "macro_f1",
+    "confusion_matrix",
+    "roc_auc_decided",
+    "roc_auc_all_usable",
+    "roc_auc_full_image_diagnostic",
+    "decision_coverage",
+    "inconclusive_rate",
+    "end_to_end_correct_rate",
+    "per_subset_recall_celeb_real_youtube_real_celeb_synthesis",
+    "cluster_grouped_bootstrap_ci",
+    "inference_latency_ms"
+  ],
+  "inconclusive_handling": "Exclude INCONCLUSIVE predictions from decided-only metrics (always reporting decided_count / completed_count), count INCONCLUSIVE as not correctly classified in end_to_end_correct_rate, and report inconclusive_rate plus reason breakdown.",
+  "acceptance_criteria": {
+    "mandatory_functional": {
+      "completion_rate_min": 1.0,
+      "leakage_violations_max": 0,
+      "decision_coverage_min": 0.9,
+      "mean_latency_ms_max": 3000.0,
+      "p95_latency_ms_max": 6500.0,
+      "probability_type_required": "uncalibrated_softmax",
+      "ff_c23_sealed_results_immutable": true
+    },
+    "cross_domain_transfer_targets": {
+      "roc_auc_decided_viable_min": 0.65,
+      "roc_auc_decided_strong_min": 0.7,
+      "decided_balanced_accuracy_viable_min": 0.6,
+      "decided_balanced_accuracy_strong_min": 0.65,
+      "decided_fake_recall_min": 0.55,
+      "decided_real_recall_min": 0.55,
+      "per_subset_recall_floor": 0.45
+    },
+    "governance_note": "Pre-registered targets distinguish mandatory pipeline integrity/latency gates from interpretive zero-shot cross-domain transfer benchmarks. Failing transfer targets informs domain-shift reporting and future video-domain adaptation rather than post-hoc threshold tuning on test."
+  },
+  "immutable_references": {
+    "ff_c23_sealed_protocol_path": "research/video_evaluation/configs/video_eval_e9_sealed_test_v1.json",
+    "ff_c23_sealed_protocol_sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+    "ff_c23_sealed_manifest_path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+    "ff_c23_sealed_manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+    "ff_c23_sealed_metrics_path": "research/video_evaluation/results/phase3b2_sealed_test_metrics.json",
+    "ff_c23_sealed_metrics_sha256": "0db6d14917bebf3dead984eac5745f1951187328ba849e6dc23b4add3ee211b9"
+  }
+}

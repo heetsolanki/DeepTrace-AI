@@ -1,0 +1,445 @@
+{
+  "run_id": "video_eval_e9_sealed_test_v1_20261213T140718Z_f18aba91",
+  "protocol_version": "video_eval_e9_sealed_test_v1",
+  "generated_at_utc": "2026-12-13T14:17:36.075451+00:00",
+  "dataset_classification": "held_out_component_disjoint_ff_c23_test_subset",
+  "checksums": {
+    "protocol_sha256": "4d3a77b548bf2971461df7b07c4b690a2adfba58a4c69b5afae96c5a8acd5a02",
+    "manifest_sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+    "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "inventory_sha256": "3d84df6d51ebd1fc8f075c4a6311bdf581b7f42092a23f14050b31ed911a861c"
+  },
+  "protocol": {
+    "protocol_version": "video_eval_e9_sealed_test_v1",
+    "research_id": "video_eval_e9_sealed_test_v1",
+    "description": "Frozen independent video evaluation protocol on the component-disjoint FF-C23 sealed test subset (240 videos across 30 complete components).",
+    "seed": 42,
+    "checkpoint_path": "models/efficientnet_b0_experiment9_best.pth",
+    "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+    "class_to_idx": {
+      "fake": 0,
+      "real": 1
+    },
+    "sampling": {
+      "max_frames": 16,
+      "strategy": "uniform_linspace",
+      "max_duration_seconds": 60.0
+    },
+    "face_detection": {
+      "detector": "yunet",
+      "model_path": "models/face_detection/yunet.onnx",
+      "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "score_threshold": 0.7,
+      "nms_threshold": 0.3,
+      "top_k": 5000,
+      "selection_policy": "largest_valid_area_then_detector_order",
+      "margin": 0.0
+    },
+    "aggregation": {
+      "method": "mean_face_fake_score",
+      "decision_threshold": 0.5,
+      "min_face_coverage": 0.25,
+      "probability_type": "uncalibrated_softmax"
+    },
+    "metrics": [
+      "decided_accuracy",
+      "decided_balanced_accuracy",
+      "fake_precision",
+      "fake_recall",
+      "fake_f1",
+      "real_precision",
+      "real_recall",
+      "real_f1",
+      "macro_f1",
+      "confusion_matrix",
+      "roc_auc_decided",
+      "roc_auc_all_usable",
+      "decision_coverage",
+      "inconclusive_rate",
+      "end_to_end_correct_rate",
+      "per_method_decided_recall",
+      "component_grouped_bootstrap_ci",
+      "inference_latency_ms"
+    ],
+    "inconclusive_handling": "Exclude INCONCLUSIVE predictions from decided-only metrics (always reporting decided_count / completed_count), count INCONCLUSIVE as not correctly classified in end_to_end_correct_rate, and report inconclusive_rate plus reason breakdown.",
+    "dataset_manifest": {
+      "path": "research/video_evaluation/manifests/ff_c23_test_subset_manifest.csv",
+      "sha256": "64715a6be78f6ac13a2eb13964be41c9accd0e2cb722af2828d4315194b12651",
+      "expected_video_count": 240,
+      "expected_component_count": 30,
+      "split": "test",
+      "allowed_splits": [
+        "test"
+      ],
+      "excluded_splits": [
+        "train",
+        "val"
+      ]
+    },
+    "acceptance_criteria": {
+      "mandatory_functional": {
+        "completion_rate_min": 1.0,
+        "leakage_violations_max": 0,
+        "decision_coverage_min": 0.9,
+        "mean_latency_ms_max": 3000.0,
+        "p95_latency_ms_max": 6500.0,
+        "probability_type_required": "uncalibrated_softmax"
+      },
+      "aspirational_classification": {
+        "decided_balanced_accuracy_min": 0.68,
+        "decided_balanced_accuracy_strong": 0.72,
+        "decided_fake_recall_min": 0.7,
+        "decided_real_recall_min": 0.65,
+        "roc_auc_decided_min": 0.72,
+        "per_method_recall_floor": 0.5
+      },
+      "governance_note": "Failing aspirational classification targets triggers model/calibration improvement recommendations rather than post-hoc threshold tuning on test."
+    }
+  },
+  "cache_path": "data/video_evaluation/caches/video_eval_e9_sealed_test_v1_frames.jsonl",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cu121",
+    "opencv": "4.10.0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "detector_device": "cuda",
+    "model_name": "experiment9"
+  },
+  "metrics": {
+    "counts": {
+      "total_videos_attempted": 240,
+      "videos_completed": 240,
+      "videos_failed": 0,
+      "decided_count": 239,
+      "inconclusive_count": 1,
+      "decision_coverage": 0.9958333333333333,
+      "inconclusive_rate": 0.004166666666666667
+    },
+    "decided_metrics": {
+      "denominator": 239,
+      "total_completed_denominator": 240,
+      "class_counts_true": {
+        "fake": 179,
+        "real": 60
+      },
+      "accuracy": 0.6443514644351465,
+      "balanced_accuracy": 0.6739292364990689,
+      "macro_f1": 0.614990997820525,
+      "fake_precision": 0.873015873015873,
+      "fake_recall": 0.6145251396648045,
+      "fake_f1": 0.7213114754098361,
+      "real_precision": 0.3893805309734513,
+      "real_recall": 0.7333333333333333,
+      "real_f1": 0.5086705202312138,
+      "confusion_matrix_rows_true_fake_real_cols_pred_fake_real": [
+        [
+          110,
+          69
+        ],
+        [
+          16,
+          44
+        ]
+      ]
+    },
+    "end_to_end_metrics": {
+      "completed_denominator": 240,
+      "attempted_denominator": 240,
+      "correct_decisions": 154,
+      "correct_decision_rate_completed": 0.6416666666666667,
+      "correct_decision_rate_attempted": 0.6416666666666667,
+      "effective_fake_recall": 0.6111111111111112,
+      "effective_real_recall": 0.7333333333333333,
+      "effective_balanced_correct_rate": 0.6722222222222223
+    },
+    "roc_auc": {
+      "decided_face_score": {
+        "roc_auc_fake": 0.7270018621973929,
+        "valid": true,
+        "n": 239,
+        "n_fake": 179,
+        "n_real": 60
+      },
+      "all_usable_face_score": {
+        "roc_auc_fake": 0.726111111111111,
+        "valid": true,
+        "n": 240,
+        "n_fake": 180,
+        "n_real": 60
+      },
+      "all_full_image_score": {
+        "roc_auc_fake": 0.5164814814814814,
+        "valid": true,
+        "n": 240,
+        "n_fake": 180,
+        "n_real": 60
+      }
+    },
+    "per_method": {
+      "Deepfakes": {
+        "binary_label": 0,
+        "label_name": "fake",
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "decided": 60,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 39,
+        "decided_recall": 0.65,
+        "decided_denominator": 60,
+        "end_to_end_recall": 0.65,
+        "end_to_end_denominator": 60,
+        "mean_face_fake_score": 0.567805,
+        "mean_full_image_fake_score": 0.4811433333333333,
+        "mean_face_coverage": 0.9916666666666667
+      },
+      "FaceShifter": {
+        "binary_label": 0,
+        "label_name": "fake",
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "decided": 59,
+        "inconclusive": 1,
+        "inconclusive_rate": 0.016666666666666666,
+        "correct_decided": 41,
+        "decided_recall": 0.6949152542372882,
+        "decided_denominator": 59,
+        "end_to_end_recall": 0.6833333333333333,
+        "end_to_end_denominator": 60,
+        "mean_face_fake_score": 0.5469183333333333,
+        "mean_full_image_fake_score": 0.47235333333333335,
+        "mean_face_coverage": 0.9864583333333333
+      },
+      "FaceSwap": {
+        "binary_label": 0,
+        "label_name": "fake",
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "decided": 60,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 30,
+        "decided_recall": 0.5,
+        "decided_denominator": 60,
+        "end_to_end_recall": 0.5,
+        "end_to_end_denominator": 60,
+        "mean_face_fake_score": 0.5054566666666667,
+        "mean_full_image_fake_score": 0.47102166666666667,
+        "mean_face_coverage": 0.9979166666666667
+      },
+      "original": {
+        "binary_label": 1,
+        "label_name": "real",
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "decided": 60,
+        "inconclusive": 0,
+        "inconclusive_rate": 0.0,
+        "correct_decided": 44,
+        "decided_recall": 0.7333333333333333,
+        "decided_denominator": 60,
+        "end_to_end_recall": 0.7333333333333333,
+        "end_to_end_denominator": 60,
+        "mean_face_fake_score": 0.4218883333333333,
+        "mean_full_image_fake_score": 0.46714333333333335,
+        "mean_face_coverage": 0.9989583333333333
+      }
+    },
+    "coverage_and_reliability": {
+      "mean_frames_requested": 16,
+      "mean_frames_analyzed": 16,
+      "mean_usable_face_predictions": 15.9,
+      "mean_face_coverage": 0.99375,
+      "median_face_coverage": 1.0,
+      "min_face_coverage": 0.1875,
+      "max_face_coverage": 1.0,
+      "partial_decode_videos": 0,
+      "partial_decode_rate": 0.0,
+      "videos_with_face_detection_unavailable": 0,
+      "face_detection_unavailable_rate": 0.0,
+      "videos_with_face_inference_failed": 0,
+      "face_inference_failed_rate": 0.0,
+      "full_vs_face_disagreements_on_decided": 111,
+      "inconclusive_reasons": {
+        "Insufficient face coverage.": 1
+      },
+      "warning_code_video_counts": {
+        "insufficient_face_coverage": 1,
+        "partial_face_coverage": 5
+      }
+    },
+    "latency": {
+      "n_timed_videos": 240,
+      "mean_ms": 2513.564,
+      "median_ms": 2110.162,
+      "p95_ms": 5367.689,
+      "min_ms": 948.15,
+      "max_ms": 6092.656,
+      "total_inference_seconds": 603.255
+    },
+    "failed_videos": []
+  },
+  "bootstrap_cis": {
+    "n_components": 30,
+    "n_replicates": 2000,
+    "seed": 42,
+    "metrics": {
+      "decided_balanced_accuracy": {
+        "n_valid": 2000,
+        "mean": 0.6750668996536896,
+        "ci_low": 0.6277777777777778,
+        "ci_high": 0.7213698789571694
+      },
+      "decided_accuracy": {
+        "n_valid": 2000,
+        "mean": 0.6454148383651986,
+        "ci_low": 0.5798319327731093,
+        "ci_high": 0.7058823529411765
+      },
+      "decided_fake_recall": {
+        "n_valid": 2000,
+        "mean": 0.6154754659740461,
+        "ci_low": 0.5166031073446328,
+        "ci_high": 0.7055555555555556
+      },
+      "decided_real_recall": {
+        "n_valid": 2000,
+        "mean": 0.7346583333333333,
+        "ci_low": 0.6333333333333333,
+        "ci_high": 0.8333333333333334
+      },
+      "macro_f1": {
+        "n_valid": 2000,
+        "mean": 0.6156910449824313,
+        "ci_low": 0.5626498269565572,
+        "ci_high": 0.6682228461434839
+      },
+      "roc_auc_decided": {
+        "n_valid": 2000,
+        "mean": 0.7302619206626373,
+        "ci_low": 0.6877767860879208,
+        "ci_high": 0.7750058520599251
+      },
+      "decision_coverage": {
+        "n_valid": 2000,
+        "mean": 0.9957645833333334,
+        "ci_low": 0.9875,
+        "ci_high": 1.0
+      },
+      "end_to_end_correct_rate": {
+        "n_valid": 2000,
+        "mean": 0.6426895833333333,
+        "ci_low": 0.575,
+        "ci_high": 0.7041666666666667
+      }
+    }
+  },
+  "dev_vs_test_comparison": {
+    "development_baseline_phase1b": {
+      "decided_balanced_accuracy": 0.7208333333333334,
+      "decided_fake_recall": 0.7666666666666667,
+      "decided_real_recall": 0.675,
+      "roc_auc_decided": 0.75625,
+      "decided_accuracy": 0.74375,
+      "macro_f1": 0.6930994152046783
+    },
+    "sealed_test_phase3b2": {
+      "decided_balanced_accuracy": 0.6739292364990689,
+      "decided_fake_recall": 0.6145251396648045,
+      "decided_real_recall": 0.7333333333333333,
+      "roc_auc_decided": 0.7270018621973929,
+      "decided_accuracy": 0.6443514644351465,
+      "macro_f1": 0.614990997820525
+    },
+    "delta_test_minus_dev": {
+      "decided_balanced_accuracy": -0.046904,
+      "decided_fake_recall": -0.152142,
+      "decided_real_recall": 0.058333,
+      "roc_auc_decided": -0.029248,
+      "decided_accuracy": -0.099399,
+      "macro_f1": -0.078108
+    },
+    "interpretive_disclaimer": "The Phase 1B development set (160 videos) overlaps Experiment 9 checkpoint selection (145/160 videos contributed 702 frames), whereas the Phase 3B-2 test subset (240 videos across 30 components) uses held-out FF-C23 components disjoint from train/val. Component-disjointness does NOT establish subject-disjoint generalization because FF-C23 metadata lacks actor identity IDs."
+  },
+  "acceptance_results": {
+    "mandatory_functional_passed": true,
+    "mandatory_functional": {
+      "completion_rate": {
+        "required": ">= 1.00",
+        "actual": 1.0,
+        "passed": true
+      },
+      "leakage_violations": {
+        "required": "<= 0",
+        "actual": 0,
+        "passed": true
+      },
+      "decision_coverage": {
+        "required": ">= 0.90",
+        "actual": 0.9958333333333333,
+        "passed": true
+      },
+      "mean_latency_ms": {
+        "required": "<= 3000.0 ms",
+        "actual": 2513.564,
+        "passed": true
+      },
+      "p95_latency_ms": {
+        "required": "<= 6500.0 ms",
+        "actual": 5367.689,
+        "passed": true
+      },
+      "probability_type": {
+        "required": "uncalibrated_softmax",
+        "actual": "uncalibrated_softmax",
+        "passed": true
+      }
+    },
+    "aspirational_classification_min_passed": false,
+    "aspirational_classification": {
+      "decided_balanced_accuracy_min": {
+        "target": ">= 0.68",
+        "actual": 0.6739292364990689,
+        "passed": false
+      },
+      "decided_balanced_accuracy_strong": {
+        "target": ">= 0.72",
+        "actual": 0.6739292364990689,
+        "passed": false
+      },
+      "decided_fake_recall": {
+        "target": ">= 0.70",
+        "actual": 0.6145251396648045,
+        "passed": false
+      },
+      "decided_real_recall": {
+        "target": ">= 0.65",
+        "actual": 0.7333333333333333,
+        "passed": true
+      },
+      "roc_auc_decided": {
+        "target": ">= 0.72",
+        "actual": 0.7270018621973929,
+        "passed": true
+      },
+      "per_method_recall_floor": {
+        "target": ">= 0.50 (all methods)",
+        "actual": 0.5,
+        "per_method": {
+          "Deepfakes": 0.65,
+          "FaceShifter": 0.6949152542372882,
+          "FaceSwap": 0.5,
+          "original": 0.7333333333333333
+        },
+        "passed": true
+      }
+    }
+  }
+}
