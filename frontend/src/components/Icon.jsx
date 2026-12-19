@@ -11,6 +11,11 @@ const paths = {
   refresh: 'M20 10a8 8 0 1 0 0 6 M20 4v6h-6',
   shield: 'M12 2 4 5v6c0 5 4 8 8 11 4-3 8-6 8-11V5z M8 12l3 3 5-6',
   chip: 'M6 6h12v12H6z M9 2v4m6-4v4m0 12v4m-6-4v4M2 9h4m-4 6h4m12 0h4m-4-6h4 M9 9h6v6H9z',
+  authentic: 'M12 2 4 5v6c0 5 4 8 8 11 4-3 8-6 8-11V5z M8.5 12.5 11 15l4.5-5.5',
+  manipulated: 'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01',
+  inconclusive: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3.2 M12 17h.01',
+  stop: 'M7 7h10v10H7z',
+  download: 'M12 3v12m-4-4 4 4 4-4 M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2',
 }
 export default function Icon({ name, size = 20, className = '' }) {
   return <svg aria-hidden="true" className={className} width={size} height={size} viewBox="0 0 24 24"

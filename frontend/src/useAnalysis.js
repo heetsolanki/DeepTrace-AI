@@ -2,6 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { analyze, getStatus } from './api'
 import { prepareFile } from './upload'
 
+export function createReportMeta() {
+  const rawUuid = typeof globalThis.crypto?.randomUUID === 'function'
+    ? globalThis.crypto.randomUUID().replace(/-/g, '')
+    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
+  const reportId = `DT-${rawUuid.slice(0, 8).toUpperCase()}`
+  const completedAt = new Date().toISOString()
+  return { reportId, completedAt }
+}
+
 export function useService() {
   const [service, setService] = useState({ state: 'checking' })
   const active = useRef(null)
@@ -53,12 +62,22 @@ export function useAnalysis(onModelUnavailable) {
   }
   async function submit() {
     if (!file || active.current) return
+    const submittedFile = file
+    const submittedMode = mode
     const controller = new AbortController()
     active.current = controller
     setState({ phase: 'pending' })
     try {
-      const result = await analyze(mode, file, controller.signal)
-      if (active.current === controller) setState({ phase: 'result', result })
+      const result = await analyze(submittedMode, submittedFile, controller.signal)
+      if (active.current === controller) {
+        setState({
+          phase: 'result',
+          result,
+          file: submittedFile,
+          mode: submittedMode,
+          reportMeta: createReportMeta(),
+        })
+      }
     } catch (err) {
       if (active.current === controller && !controller.signal.aborted) {
         setState({ phase: 'error', message: err.message, retryable: err.retryable })
