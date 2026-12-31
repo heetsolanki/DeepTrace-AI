@@ -1,0 +1,25 @@
+{
+  "note": "Computed strictly AFTER candidate selection; did NOT influence epoch selection or early stopping.",
+  "selected_epoch": 10,
+  "crops_evaluated": 1589,
+  "balanced_accuracy": 0.7942429859163854,
+  "fake_recall": 0.7421383647798742,
+  "real_recall": 0.8463476070528967,
+  "roc_auc_fake": 0.876327170761846,
+  "confusion_matrix_2x2": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        590,
+        205
+      ],
+      [
+        122,
+        672
+      ]
+    ]
+  }
+}

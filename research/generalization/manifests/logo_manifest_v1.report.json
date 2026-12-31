@@ -1,0 +1,78 @@
+{
+  "seed": 20270101,
+  "sizes": {
+    "stylegan": {
+      "train": 1100,
+      "val": 100,
+      "eval": 300
+    },
+    "sd15": {
+      "train": 1100,
+      "val": 100,
+      "eval": 300
+    },
+    "sd21": {
+      "train": 1100,
+      "val": 100,
+      "eval": 300
+    },
+    "sdxl": {
+      "train": 1100,
+      "val": 100,
+      "eval": 300
+    },
+    "ffhq": {
+      "train": 1650,
+      "val": 150,
+      "eval": 600
+    },
+    "wiki": {
+      "train": 1650,
+      "val": 150,
+      "eval": 600
+    },
+    "sd15_kaggle": {
+      "diagnostic": 300
+    },
+    "sdxl_kaggle": {
+      "diagnostic": 300
+    },
+    "ff_original": {
+      "diagnostic": 200
+    }
+  },
+  "phash_limit": 5,
+  "min_side": 224,
+  "images": 11600,
+  "opened_test_images_excluded": 25304,
+  "rejected": {
+    "ffhq/eval/near_opened_test": 3,
+    "ffhq/train/near_opened_test": 11,
+    "ffhq/train/near_selected": 2,
+    "sd15/eval/monochrome": 52,
+    "sd15/train/monochrome": 140,
+    "sd15/val/monochrome": 10,
+    "sd15_kaggle/diagnostic/monochrome": 1,
+    "sd21/eval/monochrome": 49,
+    "sd21/train/monochrome": 223,
+    "sd21/val/monochrome": 15,
+    "sdxl/train/near_opened_test": 1,
+    "sdxl_kaggle/diagnostic/monochrome": 13,
+    "stylegan/eval/near_opened_test": 27,
+    "stylegan/train/near_opened_test": 76,
+    "stylegan/train/near_selected": 7,
+    "stylegan/val/near_opened_test": 9,
+    "wiki/eval/container": 2,
+    "wiki/eval/monochrome": 71,
+    "wiki/eval/too_small": 17,
+    "wiki/train/container": 1,
+    "wiki/train/exact_duplicate": 3,
+    "wiki/train/monochrome": 226,
+    "wiki/train/near_selected": 1,
+    "wiki/train/too_small": 65,
+    "wiki/val/monochrome": 36,
+    "wiki/val/too_small": 12
+  },
+  "manifest_sha256": "908986cf615400d27a9d28f51938425b62ababb878bb139d0cb117181d82c225",
+  "opened_list_sha256": "26ae9d0e9385260a2c519910a6034e215fd412843386598213c4ee0b5378e980"
+}

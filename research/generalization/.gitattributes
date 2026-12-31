@@ -1,0 +1,5 @@
+# Hashes are pinned, so Git must not convert line endings here.
+*.csv -text
+*.json -text
+*.py -text
+*.md -text

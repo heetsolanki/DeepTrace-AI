@@ -1,0 +1,13 @@
+pool,path,label,generator,images,past_training,past_selection,opened_as_test,role_in_logo
+FFHQ train,data/raw/real_vs_fake/real-vs-fake/train/real,real,camera,50000,all (full model); 3000 (multigenerator to E10),no,no,train
+FFHQ valid,data/raw/real_vs_fake/real-vs-fake/valid/real,real,camera,10000,no,yes,no,val and eval
+FFHQ test,data/raw/real_vs_fake/real-vs-fake/test/real,real,camera,10000,no,no,yes,excluded
+StyleGAN train,data/raw/real_vs_fake/real-vs-fake/train/fake,fake,StyleGAN,50000,all (full model); 1500 (multigenerator to E10),no,no,train
+StyleGAN valid,data/raw/real_vs_fake/real-vs-fake/valid/fake,fake,StyleGAN,10000,no,yes,no,val and eval
+StyleGAN test,data/raw/real_vs_fake/real-vs-fake/test/fake,fake,StyleGAN,10000,no,no,yes,excluded
+Wiki portraits,data/raw/deepfakeface/wiki/wiki,real,camera,30000,3000,1000,2120,train val eval (unopened people only)
+DeepFakeFace text2img,data/raw/deepfakeface/text2img/text2img,fake,SD1.5,30000,3000,1000,2120,train val eval (unopened people only)
+Kaggle 512,data/raw/kaggle_stable_diffusion/stable-diffusion-face-dataset/512,fake,SD1.5,3000,no,no,no,new-source diagnostic
+Kaggle 768,data/raw/kaggle_stable_diffusion/stable-diffusion-face-dataset/768,fake,SD2.1,3000,1500,100,420,train val eval
+Kaggle 1024,data/raw/kaggle_stable_diffusion/stable-diffusion-face-dataset/1024,fake,SDXL 1.0,3000,no,no,no,new-source diagnostic
+SDXL faces (8clabs),data/raw/sdxl_faces/images,fake,SDXL,1920,1500,100,320,train val eval

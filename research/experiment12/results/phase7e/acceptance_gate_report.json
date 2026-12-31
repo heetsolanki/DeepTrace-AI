@@ -1,0 +1,108 @@
+{
+  "video_gates": [
+    {
+      "gate": "zero_leakage_violations",
+      "required": "== 0",
+      "e9_result": null,
+      "e12a_result": 0.0,
+      "passed": true,
+      "margin": 0.0
+    },
+    {
+      "gate": "evaluation_completion_rate",
+      "required": "== 1.0",
+      "e9_result": 1.0,
+      "e12a_result": 1.0,
+      "passed": true,
+      "margin": 0.0
+    },
+    {
+      "gate": "overall_decision_coverage",
+      "required": ">= 0.90",
+      "e9_result": 0.9963768115942029,
+      "e12a_result": 0.9963768115942029,
+      "passed": true,
+      "margin": 0.09637681159420286
+    },
+    {
+      "gate": "bacc_cov_delta_vs_e9",
+      "required": ">= +0.05",
+      "e9_result": 0.625,
+      "e12a_result": 0.05869565217391304,
+      "passed": true,
+      "margin": 0.008695652173913035
+    },
+    {
+      "gate": "authentic_recall_cov",
+      "required": ">= 0.70",
+      "e9_result": 0.6195652173913043,
+      "e12a_result": 0.717391304347826,
+      "passed": true,
+      "margin": 0.017391304347826098
+    },
+    {
+      "gate": "authentic_recall_no_regression_vs_e9",
+      "required": ">= 0.00 delta",
+      "e9_result": 0.6195652173913043,
+      "e12a_result": 0.09782608695652173,
+      "passed": true,
+      "margin": 0.09782608695652173
+    },
+    {
+      "gate": "familiar_manipulated_recall_max_drop_3pp",
+      "required": ">= -0.03 delta",
+      "e9_result": 0.6884057971014492,
+      "e12a_result": 0.06884057971014501,
+      "passed": true,
+      "margin": 0.09884057971014501
+    },
+    {
+      "gate": "face2face_recall_cov",
+      "required": ">= 0.55",
+      "e9_result": 0.5434782608695652,
+      "e12a_result": 0.532608695652174,
+      "passed": false,
+      "margin": -0.017391304347826098
+    },
+    {
+      "gate": "neuraltextures_recall_cov",
+      "required": ">= 0.55",
+      "e9_result": 0.5434782608695652,
+      "e12a_result": 0.44565217391304346,
+      "passed": false,
+      "margin": -0.10434782608695659
+    },
+    {
+      "gate": "mean_inference_latency_ms",
+      "required": "<= 3000.0",
+      "e9_result": 1705.6888695652174,
+      "e12a_result": 1957.0628387681159,
+      "passed": true,
+      "margin": 1042.9371612318841
+    },
+    {
+      "gate": "p95_inference_latency_ms",
+      "required": "<= 6500.0",
+      "e9_result": 4130.484549999999,
+      "e12a_result": 4909.194499999999,
+      "passed": true,
+      "margin": 1590.8055000000013
+    }
+  ],
+  "video_all_passed": false,
+  "failed_video_gates": [
+    "face2face_recall_cov",
+    "neuraltextures_recall_cov"
+  ],
+  "image_shared_checkpoint_gate": {
+    "gate": "image_full_view_bacc_max_regression_1_5pp",
+    "required": ">= -0.015 delta",
+    "e9_result": 0.8881944444444445,
+    "e12a_result": -0.015277777777777946,
+    "passed": false,
+    "margin": -0.0002777777777779461
+  },
+  "image_gate_passed": false,
+  "scenario": "Scenario C",
+  "recommendation": "One or more mandatory video acceptance gates failed. Retain Experiment 9 as the production model and archive Experiment 12A as a research candidate."
+}

@@ -1,0 +1,88 @@
+{
+  "total_videos": 368,
+  "completed_videos": 368,
+  "decided_videos": 368,
+  "inconclusive_videos": 0,
+  "decision_coverage": 1.0,
+  "inconclusive_rate": 0.0,
+  "class_specific_coverage": {
+    "real": 1.0,
+    "fake": 1.0
+  },
+  "coverage_aware_video_balanced_accuracy": 0.7880434782608696,
+  "decided_only_balanced_accuracy": 0.7880434782608696,
+  "end_to_end_correct_rate": 0.7907608695652174,
+  "decided_accuracy": 0.7907608695652174,
+  "authentic_recall_cov": 0.782608695652174,
+  "manipulated_recall_cov": 0.7934782608695652,
+  "authentic_recall_decided": 0.782608695652174,
+  "manipulated_recall_decided": 0.7934782608695652,
+  "false_positive_rate_cov": 0.21739130434782608,
+  "false_positive_rate_decided": 0.21739130434782608,
+  "macro_f1_decided": 0.7510345736502219,
+  "macro_f1_end_to_end": 0.7510345736502219,
+  "roc_auc_decided": 0.8742123503465659,
+  "roc_auc_all_usable": 0.8742123503465659,
+  "confusion_matrix_2x2_decided": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        219,
+        57
+      ],
+      [
+        20,
+        72
+      ]
+    ]
+  },
+  "confusion_matrix_2x3_end_to_end": {
+    "fake": {
+      "POTENTIALLY_MANIPULATED": 219,
+      "LIKELY_AUTHENTIC": 57,
+      "INCONCLUSIVE": 0
+    },
+    "real": {
+      "POTENTIALLY_MANIPULATED": 20,
+      "LIKELY_AUTHENTIC": 72,
+      "INCONCLUSIVE": 0
+    }
+  },
+  "per_method_recall": {
+    "Deepfakes": {
+      "correct": 76,
+      "decided": 92,
+      "inconclusive": 0,
+      "total": 92,
+      "recall_coverage_aware": 0.8260869565217391,
+      "recall_decided": 0.8260869565217391
+    },
+    "FaceShifter": {
+      "correct": 74,
+      "decided": 92,
+      "inconclusive": 0,
+      "total": 92,
+      "recall_coverage_aware": 0.8043478260869565,
+      "recall_decided": 0.8043478260869565
+    },
+    "FaceSwap": {
+      "correct": 69,
+      "decided": 92,
+      "inconclusive": 0,
+      "total": 92,
+      "recall_coverage_aware": 0.75,
+      "recall_decided": 0.75
+    },
+    "original": {
+      "correct": 72,
+      "decided": 92,
+      "inconclusive": 0,
+      "total": 92,
+      "recall_coverage_aware": 0.782608695652174,
+      "recall_decided": 0.782608695652174
+    }
+  }
+}

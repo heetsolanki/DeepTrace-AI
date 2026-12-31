@@ -1,0 +1,58 @@
+{
+  "e9_baseline_2x2_decided": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        195,
+        81
+      ],
+      [
+        24,
+        68
+      ]
+    ]
+  },
+  "e9_baseline_2x3_end_to_end": {
+    "fake": {
+      "POTENTIALLY_MANIPULATED": 195,
+      "LIKELY_AUTHENTIC": 81,
+      "INCONCLUSIVE": 0
+    },
+    "real": {
+      "POTENTIALLY_MANIPULATED": 24,
+      "LIKELY_AUTHENTIC": 68,
+      "INCONCLUSIVE": 0
+    }
+  },
+  "exp12a_selected_2x2_decided": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        219,
+        57
+      ],
+      [
+        20,
+        72
+      ]
+    ]
+  },
+  "exp12a_selected_2x3_end_to_end": {
+    "fake": {
+      "POTENTIALLY_MANIPULATED": 219,
+      "LIKELY_AUTHENTIC": 57,
+      "INCONCLUSIVE": 0
+    },
+    "real": {
+      "POTENTIALLY_MANIPULATED": 20,
+      "LIKELY_AUTHENTIC": 72,
+      "INCONCLUSIVE": 0
+    }
+  }
+}

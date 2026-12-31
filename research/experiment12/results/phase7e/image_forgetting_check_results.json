@@ -1,0 +1,254 @@
+{
+  "e9": {
+    "classification": "in_corpus_forgetting_check_only",
+    "total_images": 600,
+    "face_detection_coverage": {
+      "detected": 593,
+      "total": 600,
+      "coverage": 0.9883333333333333
+    },
+    "full_image": {
+      "n": 600,
+      "balanced_accuracy": 0.8881944444444445,
+      "overall_accuracy": 0.8833333333333333,
+      "authentic_recall": {
+        "correct": 219,
+        "total": 240,
+        "value": 0.9125
+      },
+      "manipulated_recall": {
+        "correct": 311,
+        "total": 360,
+        "value": 0.8638888888888889
+      },
+      "roc_auc_fake": 0.960150462962963,
+      "confusion_matrix_2x2": {
+        "labels": [
+          "fake",
+          "real"
+        ],
+        "rows_true_cols_pred": [
+          [
+            311,
+            49
+          ],
+          [
+            21,
+            219
+          ]
+        ]
+      }
+    },
+    "face_crop": {
+      "n": 593,
+      "balanced_accuracy": 0.7948632974316487,
+      "overall_accuracy": 0.7892074198988196,
+      "authentic_recall": {
+        "correct": 196,
+        "total": 238,
+        "value": 0.8235294117647058
+      },
+      "manipulated_recall": {
+        "correct": 272,
+        "total": 355,
+        "value": 0.7661971830985915
+      },
+      "roc_auc_fake": 0.8705763995739141,
+      "confusion_matrix_2x2": {
+        "labels": [
+          "fake",
+          "real"
+        ],
+        "rows_true_cols_pred": [
+          [
+            272,
+            83
+          ],
+          [
+            42,
+            196
+          ]
+        ]
+      }
+    },
+    "full_vs_face_agreement": {
+      "comparable_images": 593,
+      "agree": 446,
+      "disagree": 147,
+      "disagreement_rate": 0.2478920741989882
+    },
+    "by_source": {
+      "dff_text2img_unused": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 94,
+        "full_accuracy": 0.7833333333333333,
+        "face_detected": 118,
+        "face_correct": 72,
+        "face_accuracy_detected": 0.6101694915254238
+      },
+      "dff_wiki_unused": {
+        "total": 120,
+        "label": "real",
+        "full_correct": 116,
+        "full_accuracy": 0.9666666666666667,
+        "face_detected": 118,
+        "face_correct": 100,
+        "face_accuracy_detected": 0.847457627118644
+      },
+      "rvf_test_fake": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 98,
+        "full_accuracy": 0.8166666666666667,
+        "face_detected": 120,
+        "face_correct": 87,
+        "face_accuracy_detected": 0.725
+      },
+      "rvf_test_real": {
+        "total": 120,
+        "label": "real",
+        "full_correct": 103,
+        "full_accuracy": 0.8583333333333333,
+        "face_detected": 120,
+        "face_correct": 96,
+        "face_accuracy_detected": 0.8
+      },
+      "sd21_kaggle_unused": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 119,
+        "full_accuracy": 0.9916666666666667,
+        "face_detected": 117,
+        "face_correct": 113,
+        "face_accuracy_detected": 0.9658119658119658
+      }
+    }
+  },
+  "e12a": {
+    "classification": "in_corpus_forgetting_check_only",
+    "total_images": 600,
+    "face_detection_coverage": {
+      "detected": 593,
+      "total": 600,
+      "coverage": 0.9883333333333333
+    },
+    "full_image": {
+      "n": 600,
+      "balanced_accuracy": 0.8729166666666666,
+      "overall_accuracy": 0.8633333333333333,
+      "authentic_recall": {
+        "correct": 221,
+        "total": 240,
+        "value": 0.9208333333333333
+      },
+      "manipulated_recall": {
+        "correct": 297,
+        "total": 360,
+        "value": 0.825
+      },
+      "roc_auc_fake": 0.9566435185185185,
+      "confusion_matrix_2x2": {
+        "labels": [
+          "fake",
+          "real"
+        ],
+        "rows_true_cols_pred": [
+          [
+            297,
+            63
+          ],
+          [
+            19,
+            221
+          ]
+        ]
+      }
+    },
+    "face_crop": {
+      "n": 593,
+      "balanced_accuracy": 0.8179962125695348,
+      "overall_accuracy": 0.8094435075885329,
+      "authentic_recall": {
+        "correct": 205,
+        "total": 238,
+        "value": 0.8613445378151261
+      },
+      "manipulated_recall": {
+        "correct": 275,
+        "total": 355,
+        "value": 0.7746478873239436
+      },
+      "roc_auc_fake": 0.8996685998342999,
+      "confusion_matrix_2x2": {
+        "labels": [
+          "fake",
+          "real"
+        ],
+        "rows_true_cols_pred": [
+          [
+            275,
+            80
+          ],
+          [
+            33,
+            205
+          ]
+        ]
+      }
+    },
+    "full_vs_face_agreement": {
+      "comparable_images": 593,
+      "agree": 467,
+      "disagree": 126,
+      "disagreement_rate": 0.21247892074198987
+    },
+    "by_source": {
+      "dff_text2img_unused": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 87,
+        "full_accuracy": 0.725,
+        "face_detected": 118,
+        "face_correct": 78,
+        "face_accuracy_detected": 0.6610169491525424
+      },
+      "dff_wiki_unused": {
+        "total": 120,
+        "label": "real",
+        "full_correct": 116,
+        "full_accuracy": 0.9666666666666667,
+        "face_detected": 118,
+        "face_correct": 109,
+        "face_accuracy_detected": 0.923728813559322
+      },
+      "rvf_test_fake": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 92,
+        "full_accuracy": 0.7666666666666667,
+        "face_detected": 120,
+        "face_correct": 82,
+        "face_accuracy_detected": 0.6833333333333333
+      },
+      "rvf_test_real": {
+        "total": 120,
+        "label": "real",
+        "full_correct": 105,
+        "full_accuracy": 0.875,
+        "face_detected": 120,
+        "face_correct": 96,
+        "face_accuracy_detected": 0.8
+      },
+      "sd21_kaggle_unused": {
+        "total": 120,
+        "label": "fake",
+        "full_correct": 118,
+        "full_accuracy": 0.9833333333333333,
+        "face_detected": 117,
+        "face_correct": 115,
+        "face_accuracy_detected": 0.9829059829059829
+      }
+    }
+  }
+}

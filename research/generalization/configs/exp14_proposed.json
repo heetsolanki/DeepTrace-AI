@@ -1,0 +1,69 @@
+{
+  "experiment": "14",
+  "status": "proposed_awaiting_approval",
+  "protocol": "configs/logo_protocol_v1.json",
+  "manifest_sha256": "908986cf615400d27a9d28f51938425b62ababb878bb139d0cb117181d82c225",
+  "architecture": "torchvision efficientnet_b0",
+  "initial_weights": "EfficientNet_B0_Weights.DEFAULT (record sha256 at run time)",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "dropout": 0.2,
+  "train_view": "eq224",
+  "augmentation": {
+    "horizontal_flip": 0.5,
+    "color_jitter": {
+      "brightness": 0.05,
+      "contrast": 0.05,
+      "saturation": 0.03
+    }
+  },
+  "batchnorm_running_stats": "frozen",
+  "loss": "cross_entropy",
+  "optimizer": {
+    "name": "AdamW",
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ]
+  },
+  "gradient_clip_norm": 1.0,
+  "schedule": {
+    "warmup_epochs": 1,
+    "decay": "cosine",
+    "final_lr_fraction": 0.01
+  },
+  "epochs": 12,
+  "early_stopping": false,
+  "batch_size": 32,
+  "mixed_precision": true,
+  "checkpoint_selection": "max macro ROC-AUC on known-generator validation, eq224; earliest epoch on ties",
+  "folds": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "checkpoint_dir": "data/generalization/checkpoints",
+  "overwrite": false,
+  "learning_rates": {
+    "classifier": 0.001,
+    "features.8": 0.0001,
+    "features.7": 0.0001,
+    "features.6": 7e-05,
+    "features.5": 4.9e-05,
+    "features.4": 3.43e-05,
+    "features.3": 2.401e-05,
+    "features.2": 1.681e-05,
+    "features.1": 1.176e-05,
+    "features.0": 8.235e-06
+  },
+  "frozen": []
+}
