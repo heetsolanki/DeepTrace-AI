@@ -1,0 +1,582 @@
+[
+  {
+    "epoch": 1,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 0,
+    "cumulative_total_draws": 2592,
+    "cumulative_unique_samples": 2592,
+    "cumulative_repeated_draws": 0,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 864,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 1728,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 864,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 2,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 0,
+    "cumulative_total_draws": 5184,
+    "cumulative_unique_samples": 5184,
+    "cumulative_repeated_draws": 0,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 3456,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 1728,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 3,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 0,
+    "cumulative_total_draws": 7776,
+    "cumulative_unique_samples": 7776,
+    "cumulative_repeated_draws": 0,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 5184,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 2592,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 4,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 0,
+    "cumulative_total_draws": 10368,
+    "cumulative_unique_samples": 10368,
+    "cumulative_repeated_draws": 0,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 6912,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 3456,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 5,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 0,
+    "cumulative_total_draws": 12960,
+    "cumulative_unique_samples": 12960,
+    "cumulative_repeated_draws": 0,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 8640,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 4320,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 6,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 73,
+    "cumulative_total_draws": 15552,
+    "cumulative_unique_samples": 15479,
+    "cumulative_repeated_draws": 73,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 10295,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 5184,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 7,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 864,
+    "cumulative_total_draws": 18144,
+    "cumulative_unique_samples": 17207,
+    "cumulative_repeated_draws": 937,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 11159,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 6048,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 8,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 864,
+    "cumulative_total_draws": 20736,
+    "cumulative_unique_samples": 18935,
+    "cumulative_repeated_draws": 1801,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 12023,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 6912,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 9,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 864,
+    "cumulative_total_draws": 23328,
+    "cumulative_unique_samples": 20663,
+    "cumulative_repeated_draws": 2665,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 12887,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 7776,
+    "legacy_crops_total": 11885
+  },
+  {
+    "epoch": 10,
+    "seed": 42,
+    "total_samples": 2592,
+    "unique_samples_in_epoch": 2592,
+    "repeated_samples_in_epoch": 0,
+    "repeated_samples_vs_prior_epochs": 864,
+    "cumulative_total_draws": 25920,
+    "cumulative_unique_samples": 22391,
+    "cumulative_repeated_draws": 3529,
+    "domain_label_counts": {
+      "ff_video:0": 864,
+      "ff_video:1": 864,
+      "legacy_image:0": 432,
+      "legacy_image:1": 432
+    },
+    "source_counts": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288,
+      "ffhq": 216,
+      "original": 864,
+      "sd15_dff": 108,
+      "sd21_kaggle": 108,
+      "sdxl_hf": 108,
+      "stylegan": 108,
+      "wiki": 216
+    },
+    "unique_ff_real_videos_in_epoch": 426,
+    "max_frames_per_ff_real_video": 3,
+    "cumulative_unique_ff_real_videos": 426,
+    "ff_real_videos_total": 426,
+    "unique_ff_fake_videos_in_epoch": 864,
+    "max_frames_per_ff_fake_video": 1,
+    "unique_ff_fake_by_method_in_epoch": {
+      "Deepfakes": 288,
+      "FaceShifter": 288,
+      "FaceSwap": 288
+    },
+    "cumulative_unique_ff_fake_videos": 1278,
+    "cumulative_unique_ff_fake_by_method": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "ff_fake_videos_total": 1278,
+    "ff_fake_method_totals": {
+      "Deepfakes": 426,
+      "FaceShifter": 426,
+      "FaceSwap": 426
+    },
+    "unique_ff_frames_in_epoch": 1728,
+    "cumulative_unique_ff_frames": 13751,
+    "ff_frames_total": 20441,
+    "unique_legacy_crops_in_epoch": 864,
+    "cumulative_unique_legacy_crops": 8640,
+    "legacy_crops_total": 11885
+  }
+]

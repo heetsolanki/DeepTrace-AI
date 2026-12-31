@@ -1,0 +1,28 @@
+{
+  "checkpoint_path": "data/experiment12/checkpoints/efficientnet_b0_exp12a_selected.pth",
+  "checkpoint_sha256": "a6f9a4ca10a23d7a98cc121d5d5d51d16f78269694bae4dfbffa25c46a187383",
+  "gitignored": true,
+  "selected_epoch": 10,
+  "eligible": true,
+  "stopped_early_epoch": null,
+  "best_early_stopping_epoch": 10,
+  "best_early_stopping_bacc_cov": 0.7880434782608696,
+  "gate_evaluation": {
+    "eligible": true,
+    "gates": {
+      "zero_leakage_violations": true,
+      "complete_validation_processing": true,
+      "decision_coverage_ge_90pct": true,
+      "bacc_cov_delta_vs_e9_ge_5pp": true,
+      "authentic_recall_cov_ge_72pct": true,
+      "authentic_recall_no_regression_vs_e9": true,
+      "manipulated_recall_max_drop_3pp_vs_e9": true
+    },
+    "failed_gates": [],
+    "deltas_vs_e9": {
+      "coverage_aware_balanced_accuracy_delta": 0.065217,
+      "authentic_recall_cov_delta": 0.043478,
+      "manipulated_recall_cov_delta": 0.086957
+    }
+  }
+}

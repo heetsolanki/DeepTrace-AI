@@ -1,0 +1,69 @@
+{
+  "protocol": "logo_protocol_v1",
+  "status": "approved",
+  "created": "2026-12-31",
+  "manifest": "research/generalization/manifests/logo_manifest_v1.csv",
+  "manifest_sha256": "908986cf615400d27a9d28f51938425b62ababb878bb139d0cb117181d82c225",
+  "opened_test_list_sha256": "26ae9d0e9385260a2c519910a6034e215fd412843386598213c4ee0b5378e980",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "folds": {
+    "A": "stylegan",
+    "B": "sd15",
+    "C": "sd21",
+    "D": "sdxl"
+  },
+  "real_sources": [
+    "ffhq",
+    "wiki"
+  ],
+  "views": {
+    "raw": {
+      "steps": "RGB, bilinear resize to 224x224, ImageNet normalisation"
+    },
+    "eq224": {
+      "primary": true,
+      "steps": "centre square, Lanczos 224, JPEG q90 4:2:0, ImageNet normalisation"
+    },
+    "eq_strict": {
+      "steps": "centre square, Lanczos 160, Lanczos 224, JPEG q90 4:2:0, ImageNet normalisation"
+    }
+  },
+  "primary_metric": "macro mean over folds of hidden-generator ROC-AUC vs 1200 real eval images, eq224, averaged over seeds",
+  "threshold_rule": "5% false-positive rate on fold validation real images, eq224",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20270102,
+    "unit": "group_id within source; seeds resampled"
+  },
+  "single_statistic_floor_auc": {
+    "stylegan": 0.632,
+    "sd15": 0.614,
+    "sd21": 0.892,
+    "sdxl": 0.74
+  },
+  "diagnostics": {
+    "same_generator_new_source": {
+      "sd15_kaggle": [
+        "A",
+        "C",
+        "D"
+      ],
+      "sdxl_kaggle": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "new_real_source": "ff_original"
+  },
+  "approved": "2026-12-31",
+  "success_limits": {
+    "min_macro_hidden_auc_gain": 0.05,
+    "max_single_fold_drop": 0.03,
+    "max_known_auc_drop": 0.02,
+    "max_ff_original_specificity_drop": 0.03
+  }
+}

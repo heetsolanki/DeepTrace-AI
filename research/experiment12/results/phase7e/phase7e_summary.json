@@ -1,0 +1,22 @@
+{
+  "phase": "Phase 7E",
+  "completed_at_utc": "2026-12-21T16:30:05.158317+00:00",
+  "note": "Plots and summary finalized from exact cached predictions after fixing matplotlib color name tab:teal -> teal; zero re-inference performed.",
+  "e9_video_wall_sum_seconds": 941.54,
+  "e12a_video_wall_sum_seconds": 1080.3,
+  "total_eval_task_duration_seconds": 2088,
+  "immutable_artifacts_verified_count": 14,
+  "scenario": "Scenario C",
+  "recommendation": "One or more mandatory video acceptance gates failed. Retain Experiment 9 as the production model and archive Experiment 12A as a research candidate.",
+  "video_all_passed": false,
+  "failed_video_gates": [
+    "face2face_recall_cov",
+    "neuraltextures_recall_cov"
+  ],
+  "image_gate_passed": false,
+  "plots": [
+    "research/experiment12/results/phase7e/plots/per_method_recall_sealed.png",
+    "research/experiment12/results/phase7e/plots/roc_curves_sealed.png",
+    "research/experiment12/results/phase7e/plots/score_distributions_sealed.png"
+  ]
+}

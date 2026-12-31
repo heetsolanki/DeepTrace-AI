@@ -1,0 +1,238 @@
+{
+  "manifest_sha256": "908986cf615400d27a9d28f51938425b62ababb878bb139d0cb117181d82c225",
+  "note": "AUC of fake versus pooled FFHQ and Wiki; 0.5 means no cue.",
+  "header_lookup_accuracy_by_source": {
+    "hidden_stylegan": {
+      "stylegan": 0.0,
+      "sd15": 1.0,
+      "sd21": 1.0,
+      "sdxl": 1.0,
+      "ffhq": 1.0,
+      "wiki": 1.0
+    },
+    "hidden_sd15": {
+      "stylegan": 0.0,
+      "sd15": 0.0,
+      "sd21": 1.0,
+      "sdxl": 1.0,
+      "ffhq": 1.0,
+      "wiki": 1.0
+    },
+    "hidden_sd21": {
+      "stylegan": 0.0,
+      "sd15": 1.0,
+      "sd21": 0.0,
+      "sdxl": 1.0,
+      "ffhq": 1.0,
+      "wiki": 1.0
+    },
+    "hidden_sdxl": {
+      "stylegan": 0.0,
+      "sd15": 1.0,
+      "sd21": 1.0,
+      "sdxl": 0.0,
+      "ffhq": 1.0,
+      "wiki": 1.0
+    }
+  },
+  "single_statistic_auc": {
+    "raw": {
+      "aspect_ratio": {
+        "sd15_kaggle": 0.636,
+        "sdxl_kaggle": 0.636,
+        "sd15": 0.636,
+        "sd21": 0.636,
+        "sdxl": 0.636,
+        "stylegan": 0.636
+      },
+      "native_pixels": {
+        "sd15_kaggle": 0.856,
+        "sdxl_kaggle": 1.0,
+        "sd15": 0.856,
+        "sd21": 1.0,
+        "sdxl": 0.0,
+        "stylegan": 0.251
+      },
+      "bytes_per_pixel": {
+        "sd15_kaggle": 0.907,
+        "sdxl_kaggle": 0.897,
+        "sd15": 0.077,
+        "sd21": 0.948,
+        "sdxl": 0.99,
+        "stylegan": 0.683
+      },
+      "brightness": {
+        "sd15_kaggle": 0.679,
+        "sdxl_kaggle": 0.609,
+        "sd15": 0.545,
+        "sd21": 0.611,
+        "sdxl": 0.427,
+        "stylegan": 0.501
+      },
+      "contrast": {
+        "sd15_kaggle": 0.474,
+        "sdxl_kaggle": 0.278,
+        "sd15": 0.611,
+        "sd21": 0.318,
+        "sdxl": 0.475,
+        "stylegan": 0.473
+      },
+      "saturation": {
+        "sd15_kaggle": 0.658,
+        "sdxl_kaggle": 0.259,
+        "sd15": 0.444,
+        "sd21": 0.355,
+        "sdxl": 0.529,
+        "stylegan": 0.514
+      },
+      "high_frequency": {
+        "sd15_kaggle": 0.461,
+        "sdxl_kaggle": 0.245,
+        "sd15": 0.462,
+        "sd21": 0.304,
+        "sdxl": 0.583,
+        "stylegan": 0.357
+      },
+      "blockiness": {
+        "sd15_kaggle": 0.517,
+        "sdxl_kaggle": 0.575,
+        "sd15": 0.487,
+        "sd21": 0.533,
+        "sdxl": 0.513,
+        "stylegan": 0.529
+      }
+    },
+    "eq224": {
+      "aspect_ratio": {
+        "sd15_kaggle": 0.5,
+        "sdxl_kaggle": 0.5,
+        "sd15": 0.5,
+        "sd21": 0.5,
+        "sdxl": 0.5,
+        "stylegan": 0.5
+      },
+      "native_pixels": {
+        "sd15_kaggle": 0.5,
+        "sdxl_kaggle": 0.5,
+        "sd15": 0.5,
+        "sd21": 0.5,
+        "sdxl": 0.5,
+        "stylegan": 0.5
+      },
+      "bytes_per_pixel": {
+        "sd15_kaggle": 0.251,
+        "sdxl_kaggle": 0.082,
+        "sd15": 0.557,
+        "sd21": 0.108,
+        "sdxl": 0.26,
+        "stylegan": 0.443
+      },
+      "brightness": {
+        "sd15_kaggle": 0.676,
+        "sdxl_kaggle": 0.605,
+        "sd15": 0.541,
+        "sd21": 0.606,
+        "sdxl": 0.423,
+        "stylegan": 0.496
+      },
+      "contrast": {
+        "sd15_kaggle": 0.474,
+        "sdxl_kaggle": 0.273,
+        "sd15": 0.614,
+        "sd21": 0.314,
+        "sdxl": 0.459,
+        "stylegan": 0.468
+      },
+      "saturation": {
+        "sd15_kaggle": 0.651,
+        "sdxl_kaggle": 0.257,
+        "sd15": 0.435,
+        "sd21": 0.349,
+        "sdxl": 0.523,
+        "stylegan": 0.508
+      },
+      "high_frequency": {
+        "sd15_kaggle": 0.509,
+        "sdxl_kaggle": 0.288,
+        "sd15": 0.482,
+        "sd21": 0.343,
+        "sdxl": 0.353,
+        "stylegan": 0.368
+      },
+      "blockiness": {
+        "sd15_kaggle": 0.443,
+        "sdxl_kaggle": 0.644,
+        "sd15": 0.43,
+        "sd21": 0.587,
+        "sdxl": 0.591,
+        "stylegan": 0.569
+      }
+    },
+    "eq_strict": {
+      "aspect_ratio": {
+        "sd15_kaggle": 0.5,
+        "sdxl_kaggle": 0.5,
+        "sd15": 0.5,
+        "sd21": 0.5,
+        "sdxl": 0.5,
+        "stylegan": 0.5
+      },
+      "native_pixels": {
+        "sd15_kaggle": 0.5,
+        "sdxl_kaggle": 0.5,
+        "sd15": 0.5,
+        "sd21": 0.5,
+        "sdxl": 0.5,
+        "stylegan": 0.5
+      },
+      "bytes_per_pixel": {
+        "sd15_kaggle": 0.236,
+        "sdxl_kaggle": 0.082,
+        "sd15": 0.565,
+        "sd21": 0.101,
+        "sdxl": 0.226,
+        "stylegan": 0.433
+      },
+      "brightness": {
+        "sd15_kaggle": 0.676,
+        "sdxl_kaggle": 0.605,
+        "sd15": 0.541,
+        "sd21": 0.606,
+        "sdxl": 0.423,
+        "stylegan": 0.496
+      },
+      "contrast": {
+        "sd15_kaggle": 0.474,
+        "sdxl_kaggle": 0.277,
+        "sd15": 0.613,
+        "sd21": 0.317,
+        "sdxl": 0.464,
+        "stylegan": 0.473
+      },
+      "saturation": {
+        "sd15_kaggle": 0.651,
+        "sdxl_kaggle": 0.257,
+        "sd15": 0.435,
+        "sd21": 0.349,
+        "sdxl": 0.523,
+        "stylegan": 0.508
+      },
+      "high_frequency": {
+        "sd15_kaggle": 0.373,
+        "sdxl_kaggle": 0.223,
+        "sd15": 0.461,
+        "sd21": 0.291,
+        "sdxl": 0.314,
+        "stylegan": 0.362
+      },
+      "blockiness": {
+        "sd15_kaggle": 0.486,
+        "sdxl_kaggle": 0.64,
+        "sd15": 0.415,
+        "sd21": 0.578,
+        "sdxl": 0.671,
+        "stylegan": 0.593
+      }
+    }
+  }
+}

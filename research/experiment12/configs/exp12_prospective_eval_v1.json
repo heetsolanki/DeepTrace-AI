@@ -1,0 +1,79 @@
+{
+  "protocol_version": "exp12_prospective_eval_v1",
+  "created_at_utc": "2026-12-19T11:34:58.683201+00:00",
+  "seed": 42,
+  "checkpoint_candidate_contract": {
+    "architecture": "EfficientNet-B0",
+    "class_to_idx": {
+      "fake": 0,
+      "real": 1
+    },
+    "input_resolution": "224x224",
+    "preprocessing": "RGB, bilinear resize to 224x224, ImageNet normalization"
+  },
+  "inference_configuration": {
+    "face_detector": "yunet",
+    "max_frames": 16,
+    "sampling_strategy": "uniform_linspace",
+    "max_duration_seconds": 60.0,
+    "aggregation": "mean_face_fake_score",
+    "decision_threshold": 0.5,
+    "min_face_coverage": 0.25,
+    "probability_type": "uncalibrated_softmax"
+  },
+  "prospective_partitions": {
+    "ff_c23_train_manifest_sha256": "58dc9ce0cb91ac7270cbfcb27317a542fbcff8fe71faa6b1cd8a66dbe315d595",
+    "ff_c23_val_manifest_sha256": "d44a3ea0989e5d3a82a7b1cb4819d2c83f301ed8901b6be864e82efdc75afbbe",
+    "ff_c23_sealed_eval_manifest_sha256": "4976337938089e48c165c93dbf9e5079e1f01e1652286eed94995f6e4a317f53",
+    "image_regression_manifest_sha256": "99a4969340d28a52191fa9f4addb4acbce9908902b0b7dd05577d9f7d635dda8",
+    "dfdc_preview_status": {
+      "acquired": false,
+      "reason": "Manual Kaggle competition rules acceptance / Meta DFDC AWS agreement required (HTTP 401 on competition file listing).",
+      "recommended_archive_drive": "C:",
+      "c_drive_free_gb": 524.04,
+      "estimated_dfdc_preview_zip_gb": 40.0
+    }
+  },
+  "required_metrics": [
+    "per_domain_balanced_accuracy",
+    "decided_accuracy",
+    "end_to_end_correct_rate",
+    "authentic_recall",
+    "manipulated_recall",
+    "false_positive_rate",
+    "precision_macro_f1",
+    "roc_auc_decided",
+    "roc_auc_all_usable",
+    "per_method_recall",
+    "unfamiliar_method_recall_f2f_nt",
+    "confusion_matrices_2x2_and_2x3",
+    "decision_coverage_overall_and_by_class",
+    "inconclusive_rate",
+    "inference_latency_mean_median_p95_ms",
+    "component_grouped_bootstrap_ci_2000_seed42",
+    "image_regression_full_and_crop_balanced_accuracy"
+  ],
+  "preliminary_acceptance_gates": {
+    "mandatory_engineering": {
+      "partition_leakage_violations_max": 0,
+      "completion_rate_min": 1.0,
+      "decision_coverage_min": 0.9,
+      "class_specific_coverage_reported": true,
+      "mean_latency_ms_max": 3000.0,
+      "p95_latency_ms_max": 6500.0
+    },
+    "prospective_classification": {
+      "primary_video_balanced_accuracy_delta_vs_e9_min": 0.05,
+      "cross_domain_authentic_recall_target_if_dfdc_staged": 0.65,
+      "manipulated_recall_max_drop_vs_e9": 0.03,
+      "unfamiliar_method_eval_floor_f2f_nt": 0.55,
+      "image_full_view_balanced_accuracy_max_regression_single_ckpt": 0.015
+    },
+    "governance_rules": [
+      "Model selection uses exp12_val ONLY; exp12_sealed_eval is reserved for one final locked comparison of E9 vs Experiment 12.",
+      "If any fallback experiment is justified, it must be decided and completed using exp12_val BEFORE opening exp12_sealed_eval.",
+      "If video metrics meet acceptance targets while image full-view regresses >1.5 pp, evaluate separate image (E9) and video (E12) checkpoints rather than silently degrading image endpoints.",
+      "Report both decided-only metrics and end-to-end coverage-aware metrics; historical FF-C23 (240) and Celeb-DF (518) test sets remain fixed historical benchmarks."
+    ]
+  }
+}

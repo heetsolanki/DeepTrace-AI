@@ -1,0 +1,90 @@
+{
+  "e9_full_552_2x2": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        290,
+        168
+      ],
+      [
+        35,
+        57
+      ]
+    ]
+  },
+  "e9_full_552_2x3": {
+    "fake": {
+      "POTENTIALLY_MANIPULATED": 290,
+      "LIKELY_AUTHENTIC": 168,
+      "INCONCLUSIVE": 2
+    },
+    "real": {
+      "POTENTIALLY_MANIPULATED": 35,
+      "LIKELY_AUTHENTIC": 57,
+      "INCONCLUSIVE": 0
+    }
+  },
+  "e12a_full_552_2x2": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        299,
+        159
+      ],
+      [
+        26,
+        66
+      ]
+    ]
+  },
+  "e12a_full_552_2x3": {
+    "fake": {
+      "POTENTIALLY_MANIPULATED": 299,
+      "LIKELY_AUTHENTIC": 159,
+      "INCONCLUSIVE": 2
+    },
+    "real": {
+      "POTENTIALLY_MANIPULATED": 26,
+      "LIKELY_AUTHENTIC": 66,
+      "INCONCLUSIVE": 0
+    }
+  },
+  "e9_image_full_2x2": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        311,
+        49
+      ],
+      [
+        21,
+        219
+      ]
+    ]
+  },
+  "e12a_image_full_2x2": {
+    "labels": [
+      "fake",
+      "real"
+    ],
+    "rows_true_cols_pred": [
+      [
+        297,
+        63
+      ],
+      [
+        19,
+        221
+      ]
+    ]
+  }
+}

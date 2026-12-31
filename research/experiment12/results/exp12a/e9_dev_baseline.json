@@ -1,0 +1,95 @@
+{
+  "model": "experiment9",
+  "checkpoint_sha256": "ad7a3d5644c591b0627c386f6110749db8e9c7f8288796247cc8698307039106",
+  "split": "exp12_val",
+  "evaluation_note": "Development baseline only; not an independent final test result.",
+  "eval_seconds": 41.8,
+  "metrics": {
+    "total_videos": 368,
+    "completed_videos": 368,
+    "decided_videos": 368,
+    "inconclusive_videos": 0,
+    "decision_coverage": 1.0,
+    "inconclusive_rate": 0.0,
+    "class_specific_coverage": {
+      "real": 1.0,
+      "fake": 1.0
+    },
+    "coverage_aware_video_balanced_accuracy": 0.7228260869565217,
+    "decided_only_balanced_accuracy": 0.7228260869565217,
+    "end_to_end_correct_rate": 0.7146739130434783,
+    "decided_accuracy": 0.7146739130434783,
+    "authentic_recall_cov": 0.7391304347826086,
+    "manipulated_recall_cov": 0.7065217391304348,
+    "authentic_recall_decided": 0.7391304347826086,
+    "manipulated_recall_decided": 0.7065217391304348,
+    "false_positive_rate_cov": 0.2608695652173913,
+    "false_positive_rate_decided": 0.2608695652173913,
+    "macro_f1_decided": 0.6760970702879416,
+    "macro_f1_end_to_end": 0.6760970702879416,
+    "roc_auc_decided": 0.7813484562066793,
+    "roc_auc_all_usable": 0.7813484562066793,
+    "confusion_matrix_2x2_decided": {
+      "labels": [
+        "fake",
+        "real"
+      ],
+      "rows_true_cols_pred": [
+        [
+          195,
+          81
+        ],
+        [
+          24,
+          68
+        ]
+      ]
+    },
+    "confusion_matrix_2x3_end_to_end": {
+      "fake": {
+        "POTENTIALLY_MANIPULATED": 195,
+        "LIKELY_AUTHENTIC": 81,
+        "INCONCLUSIVE": 0
+      },
+      "real": {
+        "POTENTIALLY_MANIPULATED": 24,
+        "LIKELY_AUTHENTIC": 68,
+        "INCONCLUSIVE": 0
+      }
+    },
+    "per_method_recall": {
+      "Deepfakes": {
+        "correct": 68,
+        "decided": 92,
+        "inconclusive": 0,
+        "total": 92,
+        "recall_coverage_aware": 0.7391304347826086,
+        "recall_decided": 0.7391304347826086
+      },
+      "FaceShifter": {
+        "correct": 70,
+        "decided": 92,
+        "inconclusive": 0,
+        "total": 92,
+        "recall_coverage_aware": 0.7608695652173914,
+        "recall_decided": 0.7608695652173914
+      },
+      "FaceSwap": {
+        "correct": 57,
+        "decided": 92,
+        "inconclusive": 0,
+        "total": 92,
+        "recall_coverage_aware": 0.6195652173913043,
+        "recall_decided": 0.6195652173913043
+      },
+      "original": {
+        "correct": 68,
+        "decided": 92,
+        "inconclusive": 0,
+        "total": 92,
+        "recall_coverage_aware": 0.7391304347826086,
+        "recall_decided": 0.7391304347826086
+      }
+    }
+  }
+}
