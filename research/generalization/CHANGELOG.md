@@ -15,3 +15,8 @@ Approved by the project owner before any training:
 - Added `training/`, `tests/` and `RUN_EXPERIMENT_13.md`.
 - **Clarified:** the same-seed repeat check uses one epoch, not a full 12-epoch run.
 - Added `.gitattributes` for this folder only, so that Git cannot change line endings in hashed files.
+
+## 1 January 2027: Experiment 14 approved
+
+- Experiment 13 finished all 12 runs. It had not been scored when Experiment 14 was approved.
+- `configs/exp14.json` has the same settings as `configs/exp14_proposed.json`. Only the status and approval date differ.

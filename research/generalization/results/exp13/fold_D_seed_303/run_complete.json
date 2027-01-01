@@ -1,0 +1,7 @@
+{
+  "selected_epoch": 9,
+  "val_known_auc": 0.9717777777777777,
+  "checkpoint_sha256": "b6335810effc5a4ef2bea16232fec27453f660cdc7aa4420f138ced9379e884a",
+  "peak_gpu_mb": 772.2,
+  "seconds": 715.0
+}

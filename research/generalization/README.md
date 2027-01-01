@@ -1,6 +1,6 @@
 # Unseen-generator generalisation
 
-**Status: Experiment 13 is approved and its code is ready. No model has been trained. Experiment 14 is not approved.**
+**Status: Experiment 13 is trained but not scored. Experiment 14 is approved and ready to train.**
 
 To run it, follow [RUN_EXPERIMENT_13.md](RUN_EXPERIMENT_13.md). For the background, read [STEP0_REPORT.md](STEP0_REPORT.md).
 
