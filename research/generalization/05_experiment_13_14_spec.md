@@ -1,6 +1,6 @@
 # Experiments 13 and 14
 
-**Status: Experiment 13 approved on 31 December 2026. Experiment 14 is proposed and may not start without approval.** Settings are in `configs/exp13.json` and `configs/exp14_proposed.json`.
+**Status: Experiment 13 approved on 31 December 2026. Experiment 14 approved on 1 January 2027.** Settings are in `configs/exp13.json` and `configs/exp14.json`.
 
 The two experiments differ in one respect: how much of the network is trained.
 
