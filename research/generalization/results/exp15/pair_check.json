@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "allowed": [
+    0.4,
+    0.6
+  ],
+  "pairs": 3600,
+  "auc_fake_versus_real": {
+    "whole/bytes_per_pixel": 0.4465,
+    "whole/brightness": 0.4995,
+    "whole/contrast": 0.4923,
+    "whole/saturation": 0.4972,
+    "whole/high_frequency": 0.4239,
+    "whole/blockiness": 0.5002,
+    "crop/brightness": 0.4995,
+    "crop/contrast": 0.4882,
+    "crop/saturation": 0.4971,
+    "crop/high_frequency": 0.4216,
+    "crop/blockiness": 0.5013
+  },
+  "outside_range": {},
+  "config_sha256": "2f33b6198c8d738e45ad3f1ad10ab1d018032cf07fa1f316942ac4d091199aa0",
+  "index_sha256": "40b14c74bd33e5ac02e08684aa496fafe100be9a590138dc18a1db2224b410b0"
+}
