@@ -25,6 +25,7 @@ from research.generalization.training.pair_data import (
 
 def load_autoencoder(settings, device):
     import diffusers
+    import safetensors.torch  # noqa: F401  diffusers uses it without importing it
     from diffusers import AutoencoderKL
     from huggingface_hub import hf_hub_download
 
