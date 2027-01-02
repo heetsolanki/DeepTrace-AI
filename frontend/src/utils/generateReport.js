@@ -4,10 +4,10 @@ import { getCoveragePresentation, getScorePresentation, SCORE_BANDS } from '../s
 import { fileSize } from '../upload.js'
 
 export const REPORT_DISCLAIMER =
-  'This report contains experimental AI-based media screening results. Model scores are uncalibrated and may be affected by compression, image quality, face visibility and dataset limitations. These results do not constitute conclusive evidence of media authenticity or manipulation.'
+  'This report contains experimental AI-based media screening results. Model scores are uncalibrated and may be affected by compression, image quality, face visibility and dataset limitations. These results do not constitute conclusive evidence of media authenticity or manipulation. The model was trained on a small set of older AI generators. A low score does not show that an image is genuine.'
 
 export const SCORE_SCALE_EXPLANATION =
-  'Fake-class scores are uncalibrated softmax model outputs on a 0.000-1.000 scale (0.00-0.20 strong authenticity signal; >0.20-0.40 moderate authenticity signal; >0.40-<0.60 near decision boundary; 0.60-<0.80 moderate manipulation signal; 0.80-1.00 strong manipulation signal). They are not calibrated confidence values or verified probabilities of authenticity.'
+  'Fake-class scores are uncalibrated softmax model outputs on a 0.000-1.000 scale (0.00-0.20 very low match with known fakes; >0.20-0.40 low match; >0.40-<0.60 too close to call; 0.60-<0.80 some match; 0.80-1.00 high match with known fakes). They are not calibrated confidence values or verified probabilities of authenticity.'
 
 const WARNING_TEXT = {
   no_face_detected: 'No face detected in the image.',
@@ -22,8 +22,8 @@ const WARNING_TEXT = {
 }
 
 const VERDICT_LABELS = {
-  LIKELY_AUTHENTIC: 'Likely authentic',
-  POTENTIALLY_MANIPULATED: 'Potentially manipulated',
+  LIKELY_AUTHENTIC: 'No clear signs of face manipulation',
+  POTENTIALLY_MANIPULATED: 'Possible face manipulation',
   INCONCLUSIVE: 'Inconclusive',
 }
 
@@ -102,8 +102,8 @@ function formatCompletedTimestamp(completedAt) {
 }
 
 function imageLabel(prediction) {
-  if (prediction === 'fake') return 'Suggests manipulation'
-  if (prediction === 'real') return 'Appears authentic'
+  if (prediction === 'fake') return 'Possible signs of AI or editing'
+  if (prediction === 'real') return 'No known AI traces found'
   return 'Unavailable'
 }
 
@@ -402,9 +402,9 @@ function drawScoreScaleBar(doc, x, y, width, scoreValue) {
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(7.5)
   doc.setTextColor(...COLORS.muted)
-  doc.text('0.00 Authentic signal', x, bandY + 7)
-  doc.text('0.50 Boundary', x + width / 2, bandY + 7, { align: 'center' })
-  doc.text('1.00 Manipulation signal', x + width, bandY + 7, { align: 'right' })
+  doc.text('0.00 Low match', x, bandY + 7)
+  doc.text('0.50 Threshold', x + width / 2, bandY + 7, { align: 'center' })
+  doc.text('1.00 High match', x + width, bandY + 7, { align: 'right' })
 }
 
 function formatScoreCell(value) {

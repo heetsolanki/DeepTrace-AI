@@ -1,0 +1,20 @@
+{
+  "experiment": "14",
+  "passed": true,
+  "largest_repeat_score_difference": 0.0,
+  "tolerance": 0.0001,
+  "seconds_per_epoch": 50.5,
+  "peak_gpu_mb": 1506.9,
+  "estimated_hours_for_all_runs": 2.02,
+  "config_sha256": "b27a30d4e439aea6142e6dac7d7c7c5bf9b99677ae3e59debb9b540b406739a1",
+  "code_sha256": {
+    "logo_data.py": "798666fc716da020caed25a5e278384772b63c96dbc0cebfe8a6bd851e1531d0",
+    "metrics.py": "407d19697074139de378d27aff99c2ba95fcfe967b865c9a5992da6ababfbf6a",
+    "train_logo.py": "6f1f6873746ca8ba5211f44676b20d58a8934184c680d2dcd686043386eabeec"
+  },
+  "initial_weights": {
+    "file": "efficientnet_b0_rwightman-7f5810bc.pth",
+    "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934"
+  },
+  "device": "cuda"
+}

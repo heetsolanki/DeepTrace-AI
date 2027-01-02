@@ -1,0 +1,370 @@
+{
+  "exp13_fold_A": {
+    "hidden_generator": "stylegan",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.352,
+        "vs_ffhq": 0.4262,
+        "vs_wiki": 0.2778
+      },
+      "sd15": {
+        "vs_all_real": 0.9748,
+        "vs_ffhq": 0.9843,
+        "vs_wiki": 0.9653
+      },
+      "sd21": {
+        "vs_all_real": 0.9991,
+        "vs_ffhq": 0.9996,
+        "vs_wiki": 0.9985
+      },
+      "sdxl": {
+        "vs_all_real": 0.9967,
+        "vs_ffhq": 0.9988,
+        "vs_wiki": 0.9945
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9997,
+        "vs_ffhq": 0.9999,
+        "vs_wiki": 0.9995
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9969,
+        "vs_ffhq": 0.9987,
+        "vs_wiki": 0.995
+      }
+    },
+    "median_score": {
+      "stylegan": -15.86,
+      "sd15": 6.88,
+      "sd21": 15.59,
+      "sdxl": 10.93,
+      "sd15_kaggle": 16.28,
+      "sdxl_kaggle": 12.21,
+      "ffhq": -14.09,
+      "wiki": -10.43,
+      "ff_original": -5.37
+    }
+  },
+  "exp13_fold_B": {
+    "hidden_generator": "sd15",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9653,
+        "vs_ffhq": 0.9414,
+        "vs_wiki": 0.9893
+      },
+      "sd15": {
+        "vs_all_real": 0.6026,
+        "vs_ffhq": 0.4117,
+        "vs_wiki": 0.7935
+      },
+      "sd21": {
+        "vs_all_real": 0.9968,
+        "vs_ffhq": 0.9947,
+        "vs_wiki": 0.9989
+      },
+      "sdxl": {
+        "vs_all_real": 0.993,
+        "vs_ffhq": 0.9887,
+        "vs_wiki": 0.9974
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.984,
+        "vs_ffhq": 0.9731,
+        "vs_wiki": 0.9948
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9771,
+        "vs_ffhq": 0.9618,
+        "vs_wiki": 0.9923
+      }
+    },
+    "median_score": {
+      "stylegan": 3.75,
+      "sd15": -6.42,
+      "sd21": 15.08,
+      "sdxl": 9.97,
+      "sd15_kaggle": 11.67,
+      "sdxl_kaggle": 9.64,
+      "ffhq": -4.45,
+      "wiki": -18.27,
+      "ff_original": -14.62
+    }
+  },
+  "exp13_fold_C": {
+    "hidden_generator": "sd21",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9383,
+        "vs_ffhq": 0.9177,
+        "vs_wiki": 0.959
+      },
+      "sd15": {
+        "vs_all_real": 0.945,
+        "vs_ffhq": 0.9269,
+        "vs_wiki": 0.963
+      },
+      "sd21": {
+        "vs_all_real": 0.9843,
+        "vs_ffhq": 0.9795,
+        "vs_wiki": 0.9891
+      },
+      "sdxl": {
+        "vs_all_real": 0.9899,
+        "vs_ffhq": 0.9872,
+        "vs_wiki": 0.9925
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9957,
+        "vs_ffhq": 0.9946,
+        "vs_wiki": 0.9967
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.983,
+        "vs_ffhq": 0.9777,
+        "vs_wiki": 0.9882
+      }
+    },
+    "median_score": {
+      "stylegan": 2.72,
+      "sd15": 5.0,
+      "sd21": 7.14,
+      "sdxl": 7.52,
+      "sd15_kaggle": 9.1,
+      "sdxl_kaggle": 7.54,
+      "ffhq": -3.39,
+      "wiki": -7.9,
+      "ff_original": -4.15
+    }
+  },
+  "exp13_fold_D": {
+    "hidden_generator": "sdxl",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9424,
+        "vs_ffhq": 0.9268,
+        "vs_wiki": 0.958
+      },
+      "sd15": {
+        "vs_all_real": 0.9499,
+        "vs_ffhq": 0.9349,
+        "vs_wiki": 0.9648
+      },
+      "sd21": {
+        "vs_all_real": 0.9972,
+        "vs_ffhq": 0.997,
+        "vs_wiki": 0.9975
+      },
+      "sdxl": {
+        "vs_all_real": 0.7234,
+        "vs_ffhq": 0.6338,
+        "vs_wiki": 0.813
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.996,
+        "vs_ffhq": 0.9952,
+        "vs_wiki": 0.9968
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9851,
+        "vs_ffhq": 0.9818,
+        "vs_wiki": 0.9885
+      }
+    },
+    "median_score": {
+      "stylegan": 3.04,
+      "sd15": 5.95,
+      "sd21": 12.62,
+      "sdxl": -2.11,
+      "sd15_kaggle": 12.23,
+      "sdxl_kaggle": 9.3,
+      "ffhq": -3.88,
+      "wiki": -8.36,
+      "ff_original": -5.0
+    }
+  },
+  "exp14_fold_A": {
+    "hidden_generator": "stylegan",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.2954,
+        "vs_ffhq": 0.4036,
+        "vs_wiki": 0.1872
+      },
+      "sd15": {
+        "vs_all_real": 0.9887,
+        "vs_ffhq": 0.9946,
+        "vs_wiki": 0.9829
+      },
+      "sd21": {
+        "vs_all_real": 0.9997,
+        "vs_ffhq": 0.9999,
+        "vs_wiki": 0.9995
+      },
+      "sdxl": {
+        "vs_all_real": 0.9995,
+        "vs_ffhq": 0.9999,
+        "vs_wiki": 0.999
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9999,
+        "vs_ffhq": 1.0,
+        "vs_wiki": 0.9998
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9961,
+        "vs_ffhq": 0.9986,
+        "vs_wiki": 0.9937
+      }
+    },
+    "median_score": {
+      "stylegan": -38.12,
+      "sd15": 20.77,
+      "sd21": 37.33,
+      "sdxl": 31.94,
+      "sd15_kaggle": 39.21,
+      "sdxl_kaggle": 26.67,
+      "ffhq": -34.72,
+      "wiki": -23.74,
+      "ff_original": -10.21
+    }
+  },
+  "exp14_fold_B": {
+    "hidden_generator": "sd15",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9924,
+        "vs_ffhq": 0.987,
+        "vs_wiki": 0.9978
+      },
+      "sd15": {
+        "vs_all_real": 0.5961,
+        "vs_ffhq": 0.4571,
+        "vs_wiki": 0.7351
+      },
+      "sd21": {
+        "vs_all_real": 0.9994,
+        "vs_ffhq": 0.999,
+        "vs_wiki": 0.9998
+      },
+      "sdxl": {
+        "vs_all_real": 0.9991,
+        "vs_ffhq": 0.9984,
+        "vs_wiki": 0.9997
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9927,
+        "vs_ffhq": 0.9879,
+        "vs_wiki": 0.9975
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9799,
+        "vs_ffhq": 0.9669,
+        "vs_wiki": 0.9929
+      }
+    },
+    "median_score": {
+      "stylegan": 14.46,
+      "sd15": -22.14,
+      "sd21": 42.09,
+      "sdxl": 31.61,
+      "sd15_kaggle": 30.98,
+      "sdxl_kaggle": 23.18,
+      "ffhq": -19.04,
+      "wiki": -35.53,
+      "ff_original": -33.45
+    }
+  },
+  "exp14_fold_C": {
+    "hidden_generator": "sd21",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9803,
+        "vs_ffhq": 0.9759,
+        "vs_wiki": 0.9846
+      },
+      "sd15": {
+        "vs_all_real": 0.9786,
+        "vs_ffhq": 0.973,
+        "vs_wiki": 0.9841
+      },
+      "sd21": {
+        "vs_all_real": 0.9907,
+        "vs_ffhq": 0.9887,
+        "vs_wiki": 0.9927
+      },
+      "sdxl": {
+        "vs_all_real": 0.9978,
+        "vs_ffhq": 0.9977,
+        "vs_wiki": 0.998
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9983,
+        "vs_ffhq": 0.998,
+        "vs_wiki": 0.9985
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9724,
+        "vs_ffhq": 0.965,
+        "vs_wiki": 0.9797
+      }
+    },
+    "median_score": {
+      "stylegan": 12.29,
+      "sd15": 17.83,
+      "sd21": 20.78,
+      "sdxl": 23.72,
+      "sd15_kaggle": 28.42,
+      "sdxl_kaggle": 15.67,
+      "ffhq": -14.61,
+      "wiki": -22.32,
+      "ff_original": -9.96
+    }
+  },
+  "exp14_fold_D": {
+    "hidden_generator": "sdxl",
+    "auc_by_fake_source": {
+      "stylegan": {
+        "vs_all_real": 0.9839,
+        "vs_ffhq": 0.9822,
+        "vs_wiki": 0.9857
+      },
+      "sd15": {
+        "vs_all_real": 0.9806,
+        "vs_ffhq": 0.9769,
+        "vs_wiki": 0.9843
+      },
+      "sd21": {
+        "vs_all_real": 0.9989,
+        "vs_ffhq": 0.9988,
+        "vs_wiki": 0.999
+      },
+      "sdxl": {
+        "vs_all_real": 0.7423,
+        "vs_ffhq": 0.6843,
+        "vs_wiki": 0.8003
+      },
+      "sd15_kaggle": {
+        "vs_all_real": 0.9987,
+        "vs_ffhq": 0.9987,
+        "vs_wiki": 0.9988
+      },
+      "sdxl_kaggle": {
+        "vs_all_real": 0.9811,
+        "vs_ffhq": 0.9771,
+        "vs_wiki": 0.985
+      }
+    },
+    "median_score": {
+      "stylegan": 13.5,
+      "sd15": 18.98,
+      "sd21": 34.47,
+      "sdxl": -8.63,
+      "sd15_kaggle": 33.69,
+      "sdxl_kaggle": 20.19,
+      "ffhq": -16.32,
+      "wiki": -24.27,
+      "ff_original": -11.95
+    }
+  }
+}

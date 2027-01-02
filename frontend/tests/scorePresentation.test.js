@@ -3,16 +3,16 @@ import { getCoveragePresentation, getScorePresentation } from '../src/scorePrese
 
 describe('getScorePresentation thresholds and safety', () => {
   it.each([
-    [0.0, '#4ADE80', 'auth-strong', 'Strong authenticity signal', '0.000'],
-    [0.2, '#4ADE80', 'auth-strong', 'Strong authenticity signal', '0.200'],
-    [0.2001, '#A3E635', 'auth-moderate', 'Moderate authenticity signal', '0.200'],
-    [0.4, '#A3E635', 'auth-moderate', 'Moderate authenticity signal', '0.400'],
-    [0.4001, '#FACC15', 'boundary', 'Near decision boundary', '0.400'],
-    [0.5999, '#FACC15', 'boundary', 'Near decision boundary', '0.600'],
-    [0.6, '#FB923C', 'manip-moderate', 'Moderate manipulation signal', '0.600'],
-    [0.7999, '#FB923C', 'manip-moderate', 'Moderate manipulation signal', '0.800'],
-    [0.8, '#F87171', 'manip-strong', 'Strong manipulation signal', '0.800'],
-    [1.0, '#F87171', 'manip-strong', 'Strong manipulation signal', '1.000'],
+    [0.0, '#4ADE80', 'auth-strong', 'Very low match with known fakes', '0.000'],
+    [0.2, '#4ADE80', 'auth-strong', 'Very low match with known fakes', '0.200'],
+    [0.2001, '#A3E635', 'auth-moderate', 'Low match with known fakes', '0.200'],
+    [0.4, '#A3E635', 'auth-moderate', 'Low match with known fakes', '0.400'],
+    [0.4001, '#FACC15', 'boundary', 'Too close to call', '0.400'],
+    [0.5999, '#FACC15', 'boundary', 'Too close to call', '0.600'],
+    [0.6, '#FB923C', 'manip-moderate', 'Some match with known fakes', '0.600'],
+    [0.7999, '#FB923C', 'manip-moderate', 'Some match with known fakes', '0.800'],
+    [0.8, '#F87171', 'manip-strong', 'High match with known fakes', '0.800'],
+    [1.0, '#F87171', 'manip-strong', 'High match with known fakes', '1.000'],
   ])('maps %s cleanly to %s (%s)', (score, color, tone, signal, formatted) => {
     const res = getScorePresentation(score)
     expect(res.valid).toBe(true)

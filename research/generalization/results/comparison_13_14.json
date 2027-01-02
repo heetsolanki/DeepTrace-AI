@@ -1,0 +1,24 @@
+{
+  "macro_hidden_auc_gain": -0.009446990740740846,
+  "interval_95": [
+    -0.02365877893518516,
+    0.004443489583333323
+  ],
+  "change_by_hidden_generator": {
+    "stylegan": -0.05665092592592591,
+    "sd15": -0.006514814814814862,
+    "sd21": 0.006437037037037019,
+    "sdxl": 0.018940740740740702
+  },
+  "known_auc_change": 0.0175419753086421,
+  "strict_view_gain": -0.021500925925925896,
+  "ff_original_specificity_change": -0.08124999999999993,
+  "checks": {
+    "gain_large_enough_and_interval_excludes_zero": false,
+    "no_hidden_generator_falls_too_far": false,
+    "known_generators_kept": true,
+    "gain_in_strict_view": false,
+    "authentic_frames_kept": false
+  },
+  "experiment_14_succeeds": false
+}

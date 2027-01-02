@@ -25,8 +25,9 @@ it('submits multipart only on Analyze and renders both image views', async () =>
   expect(fetcher).toHaveBeenCalledTimes(1)
   click('Run analysis')
   await screen.findByText('Views disagree')
-  expect(screen.getByText('Suggests manipulation')).toBeTruthy()
+  expect(screen.getByText('Possible signs of AI or editing')).toBeTruthy()
   expect(screen.getByText('0.310')).toBeTruthy()
+  expect(screen.getByText('This is not proof. Real photos are sometimes flagged too.')).toBeTruthy()
   const [path, init] = fetcher.mock.calls[1]
   expect(path).toBe('/api/predict/image')
   expect(init.body.get('file').name).toBe(file.name)
@@ -49,7 +50,7 @@ it('clears incompatible files on switch and displays inconclusive with source an
   expect(screen.getByText('0 of 16 analyzed')).toBeTruthy()
   expect(screen.getByText('120')).toBeTruthy()
 })
-it.each([['LIKELY_AUTHENTIC','Likely authentic'],['POTENTIALLY_MANIPULATED','Potentially manipulated']])(
+it.each([['LIKELY_AUTHENTIC','No clear signs of face manipulation'],['POTENTIALLY_MANIPULATED','Possible face manipulation']])(
   'uses server verdict %s', async (verdict, label) => {
     await workspace(async () => json({ ...video, verdict, reason: 'Server decision', scores: { mean_face_fake_score: .5, mean_full_image_fake_score: .5 } }))
     fireEvent.click(screen.getByRole('radio', { name: 'Video' }))
@@ -76,7 +77,7 @@ it('renders partial image output when face analysis is unavailable', async () =>
     face_detection: { ...image.face_detection, status: 'unavailable', face_detected: null, face_count: null, face_index: null, face_box: null } }))
   upload(); click('Run analysis')
   await screen.findByText('Face detection was unavailable.')
-  expect(screen.getByText('Suggests manipulation')).toBeTruthy()
+  expect(screen.getByText('Possible signs of AI or editing')).toBeTruthy()
 })
 it('aborts on stop, then ignores a late completion after replacement', async () => {
   let finish
@@ -246,7 +247,7 @@ it('shows Download PDF Report only on completion, preserves report identity acro
   genSpy.mockRejectedValueOnce(new Error('canvas failure'))
   click('Download PDF Report')
   expect((await screen.findByRole('alert')).textContent).toContain('Unable to generate the PDF report')
-  expect(screen.getByText('Suggests manipulation')).toBeTruthy()
+  expect(screen.getByText('Possible signs of AI or editing')).toBeTruthy()
 
   // Selecting a new file clears result & hides Download PDF Report (stale protection)
   upload('image', 'second.png')
@@ -291,4 +292,15 @@ it('applies dynamic score colors to primary and diagnostic scores on image and v
     { text: '0.310', color: 'rgb(163, 230, 53)' },
   ])
   expect(document.querySelector('.verdict-card').getAttribute('data-verdict-tone')).toBe('manipulated')
+})
+
+it('does not claim that an unflagged image is authentic', async () => {
+  const unflagged = { ...image, full_image: { prediction: 'real', fake_probability: 0.012, real_probability: 0.988 } }
+  await workspace(async () => json(unflagged))
+  upload()
+  click('Run analysis')
+  await screen.findByText('This does not prove the image is real. Images from newer AI tools are often missed.')
+  expect(screen.getAllByText('No known AI traces found').length).toBeGreaterThan(0)
+  expect(screen.queryByText(/appears authentic/i)).toBeNull()
+  expect(screen.queryByText(/authenticity signal/i)).toBeNull()
 })

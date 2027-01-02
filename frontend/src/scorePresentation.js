@@ -6,7 +6,7 @@ export const SCORE_BANDS = [
     printColor: '#15803D',
     printBg: '#ECFDF5',
     tone: 'auth-strong',
-    signal: 'Strong authenticity signal',
+    signal: 'Very low match with known fakes',
     shortLabel: '0.00–0.20',
   },
   {
@@ -16,7 +16,7 @@ export const SCORE_BANDS = [
     printColor: '#4D7C0F',
     printBg: '#F7FEE7',
     tone: 'auth-moderate',
-    signal: 'Moderate authenticity signal',
+    signal: 'Low match with known fakes',
     shortLabel: '0.20–0.40',
   },
   {
@@ -26,7 +26,7 @@ export const SCORE_BANDS = [
     printColor: '#B45309',
     printBg: '#FFFBEB',
     tone: 'boundary',
-    signal: 'Near decision boundary',
+    signal: 'Too close to call',
     shortLabel: '0.40–0.60',
   },
   {
@@ -36,7 +36,7 @@ export const SCORE_BANDS = [
     printColor: '#C2410C',
     printBg: '#FFF7ED',
     tone: 'manip-moderate',
-    signal: 'Moderate manipulation signal',
+    signal: 'Some match with known fakes',
     shortLabel: '0.60–0.80',
   },
   {
@@ -46,7 +46,7 @@ export const SCORE_BANDS = [
     printColor: '#B91C1C',
     printBg: '#FEF2F2',
     tone: 'manip-strong',
-    signal: 'Strong manipulation signal',
+    signal: 'High match with known fakes',
     shortLabel: '0.80–1.00',
   },
 ]

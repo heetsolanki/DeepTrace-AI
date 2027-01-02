@@ -65,13 +65,14 @@ describe('generatePdfReport', () => {
     expect(pdfText).toContain('Media Analysis Report')
     expect(pdfText).toContain('DT-IMG12345')
     expect(pdfText).toContain('portrait_check.png')
-    expect(pdfText).toContain('Suggests manipulation')
+    expect(pdfText).toContain('Possible signs of AI or editing')
     expect(pdfText).toContain('0.720')
     expect(pdfText).toContain('0.310')
     expect(pdfText).toContain('Views disagree')
     expect(pdfText).toContain('No face detected in the image.')
     expect(pdfText).toContain('Page 1 of 1')
     expect(pdfText).toContain('conclusive evidence of media authenticity')
+    expect(pdfText).toContain('older AI generators')
   })
 
   it('generates a video PDF report including INCONCLUSIVE, thresholds, and frame diagnostics across pages', async () => {
