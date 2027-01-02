@@ -89,7 +89,10 @@ def validation_loss(fake, real):
     return float((np.logaddexp(0, -fake).mean() + np.logaddexp(0, real).mean()) / 2)
 
 
-def train_one(root, config, variant, seed, imagenet_state, device, epochs=None, log=print):
+def train_one(root, config, variant, seed, imagenet_state, device, epochs=None, log=print,
+              dataset=TrainingPairs, val_views=None):
+    """`val_views` lists the views used to choose the epoch; their scores are averaged."""
+    val_views = val_views or [view_for(variant)]
     total_epochs = epochs or config["epochs"]
     train_rows, val_rows = load_pairs(root, "train"), load_pairs(root, "val")
     if {r["sha256"] for r in train_rows} & {r["sha256"] for r in val_rows}:
@@ -102,7 +105,7 @@ def train_one(root, config, variant, seed, imagenet_state, device, epochs=None, 
         groups, weight_decay=options["weight_decay"], betas=tuple(options["betas"]),
     )
     loader = DataLoader(
-        TrainingPairs(root, train_rows, variant, config["augmentation"]),
+        dataset(root, train_rows, variant, config["augmentation"]),
         batch_size=config["pairs_per_batch"], shuffle=True,
         generator=seeded_generator(seed), num_workers=0,
     )
@@ -145,11 +148,13 @@ def train_one(root, config, variant, seed, imagenet_state, device, epochs=None, 
             loss_sum += loss.item() * len(labels)
             correct += int((logits.argmax(1) == labels).sum())
             seen += len(labels)
-        margins = score_files({"m": model}, val_paths, view_for(variant), device)["m"]
-        fake, real = margins[:len(val_rows)], margins[len(val_rows):]
+        by_view = [score_files({"m": model}, val_paths, view, device)["m"] for view in val_views]
+        margins = np.concatenate(by_view)
+        halves = [(m[:len(val_rows)], m[len(val_rows):]) for m in by_view]
         entry = {
             "epoch": epoch, "train_loss": loss_sum / seen, "train_accuracy": correct / seen,
-            "val_pair_auc": auc(fake, real), "val_loss": validation_loss(fake, real),
+            "val_pair_auc": float(np.mean([auc(fake, real) for fake, real in halves])),
+            "val_loss": float(np.mean([validation_loss(fake, real) for fake, real in halves])),
             "seconds": round(time.perf_counter() - started, 1),
         }
         history.append(entry)

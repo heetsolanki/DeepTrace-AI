@@ -1,0 +1,256 @@
+{
+  "experiment": "15",
+  "variant": "15A",
+  "seed": 303,
+  "git_commit": "ff5b66b21f6bdc3b04f65f82132c37e5824a402e",
+  "started_utc": "2027-01-02T06:02:13.984700+00:00",
+  "config": {
+    "experiment": "15",
+    "status": "approved",
+    "protocol": "07_protocol_v2.md",
+    "architecture": "torchvision efficientnet_b0",
+    "initial_weights": "EfficientNet_B0_Weights.DEFAULT (record sha256 at run time)",
+    "class_to_idx": {
+      "fake": 0,
+      "real": 1
+    },
+    "dropout": 0.2,
+    "pairs": {
+      "autoencoder": "stabilityai/sd-vae-ft-mse",
+      "autoencoder_licence": "MIT",
+      "source_rows": "logo_manifest_v1.csv, real images, train and val partitions",
+      "base_image": "centre square, Lanczos shrink to a random multiple of 8, minimum 224",
+      "base_size_range": {
+        "ffhq": [
+          224,
+          248
+        ],
+        "wiki": [
+          224,
+          512
+        ]
+      },
+      "jpeg_quality_per_pair": [
+        75,
+        95
+      ],
+      "seed": 20270201,
+      "single_statistic_auc_allowed": [
+        0.4,
+        0.6
+      ],
+      "autoencoder_revision": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+    },
+    "variants": {
+      "15A": {
+        "train_view": "whole image to 224"
+      },
+      "15B": {
+        "main": true,
+        "train_view": "random 224 crop at full resolution",
+        "score_view": "mean of 5 crops"
+      }
+    },
+    "pairs_per_batch": 16,
+    "paired_augmentation": true,
+    "augmentation": {
+      "horizontal_flip": 0.5,
+      "color_jitter": {
+        "brightness": 0.05,
+        "contrast": 0.05,
+        "saturation": 0.03
+      }
+    },
+    "batchnorm_running_stats": "frozen",
+    "loss": "cross_entropy",
+    "optimizer": {
+      "name": "AdamW",
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ]
+    },
+    "gradient_clip_norm": 1.0,
+    "schedule": {
+      "warmup_epochs": 1,
+      "decay": "cosine",
+      "final_lr_fraction": 0.01
+    },
+    "epochs": 12,
+    "early_stopping": false,
+    "mixed_precision": true,
+    "learning_rates": {
+      "classifier": 0.001,
+      "features.8": 0.0001,
+      "features.7": 0.0001,
+      "features.6": 7e-05,
+      "features.5": 4.9e-05,
+      "features.4": 3.43e-05,
+      "features.3": 2.401e-05,
+      "features.2": 1.681e-05,
+      "features.1": 1.176e-05,
+      "features.0": 8.235e-06
+    },
+    "frozen": [],
+    "checkpoint_selection": "max ROC-AUC on validation pairs to 4 decimals; ties by lower validation loss",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "success_limits": {
+      "min_gain_over_exp13_mean_sd15_sdxl": 0.1,
+      "each_generator_beats_control_and_best_statistic": true,
+      "min_ff_original_specificity": 0.85,
+      "max_auc_drop_jpeg75": 0.1
+    },
+    "approved": "2027-01-02",
+    "eval_manifest_sha256": "cb5a07893e0bba781bba4a3cf9525d21167626e383cc5d74f11048d6acfb6a43",
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20270202
+    }
+  },
+  "config_sha256": "2f33b6198c8d738e45ad3f1ad10ab1d018032cf07fa1f316942ac4d091199aa0",
+  "pairs_index_sha256": "40b14c74bd33e5ac02e08684aa496fafe100be9a590138dc18a1db2224b410b0",
+  "initial_weights": {
+    "file": "efficientnet_b0_rwightman-7f5810bc.pth",
+    "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934"
+  },
+  "code_sha256": {
+    "logo_data.py": "798666fc716da020caed25a5e278384772b63c96dbc0cebfe8a6bd851e1531d0",
+    "metrics.py": "407d19697074139de378d27aff99c2ba95fcfe967b865c9a5992da6ababfbf6a",
+    "train_logo.py": "6f1f6873746ca8ba5211f44676b20d58a8934184c680d2dcd686043386eabeec",
+    "pair_data.py": "5e3bf1502f7b4796df0275f6f18333fed3028450b88c84c8992fb05ad540bda7",
+    "train_pairs.py": "e9ce50cc7707cb9eb4b02c5ed76cb9d613608c597aedee7cd4f42a10fec79bb3"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "device": "cuda",
+    "packages": [
+      "absl-py==2.5.1",
+      "aiohappyeyeballs==2.7.1",
+      "aiohttp==3.14.5",
+      "aiosignal==1.4.0",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "astunparse==1.6.3",
+      "attrs==26.1.0",
+      "bleach==6.4.0",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "colorama==0.4.6",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "datasets==3.6.0",
+      "dill==0.3.8",
+      "fastapi==0.165.0",
+      "fastjsonschema==2.22.3",
+      "filelock==4.2.4",
+      "flatbuffers==25.12.19",
+      "fonttools==4.69.1",
+      "frozenlist==1.8.0",
+      "fsspec==2025.3.0",
+      "gast==0.7.0",
+      "google-pasta==0.2.0",
+      "grpcio==1.85.4",
+      "h11==0.16.0",
+      "h5py==3.14.0",
+      "hf-xet==1.8.0",
+      "httpcore2==2.17.0",
+      "httpx2==2.17.0",
+      "huggingface_hub==2.5.0",
+      "idna==3.20",
+      "iniconfig==2.3.1",
+      "Jinja2==3.1.6",
+      "joblib==1.6.0",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "jupyter_core==5.9.1",
+      "jupytext==1.19.7",
+      "kaggle==2.2.5",
+      "kagglesdk==0.1.38",
+      "keras==3.15.1",
+      "kiwisolver==1.5.1",
+      "libclang==18.1.1",
+      "lz4==4.4.5",
+      "markdown-it-py==4.3.0",
+      "MarkupSafe==3.0.3",
+      "matplotlib==3.11.2",
+      "mdit-py-plugins==0.7.0",
+      "mdurl==0.1.2",
+      "ml_dtypes==0.5.1",
+      "mpmath==1.3.0",
+      "mtcnn==1.0.0",
+      "multidict==7.2.1",
+      "multiprocess==0.70.16",
+      "namex==0.1.0",
+      "narwhals==2.29.0",
+      "nbformat==5.11.1",
+      "networkx==3.7",
+      "numpy==1.26.4",
+      "opencv-python==4.10.0.84",
+      "opentelemetry-api==1.45.2",
+      "opt_einsum==3.4.0",
+      "optree==0.20.0",
+      "packaging==26.4",
+      "pandas==2.2.3",
+      "pillow==10.2.0",
+      "platformdirs==4.14.9",
+      "pluggy==1.7.0",
+      "propcache==0.5.4",
+      "protobuf==7.36.2",
+      "pyarrow==17.0.0",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "Pygments==2.21.0",
+      "pyparsing==3.3.3",
+      "pytest==9.2.0",
+      "python-dateutil==4.0.0",
+      "python-dotenv==1.2.4",
+      "python-multipart==0.0.34",
+      "python-slugify==9.2.0",
+      "pytz==2026.6",
+      "PyYAML==6.0.4",
+      "referencing==0.37.0",
+      "requests==2.34.2",
+      "rich==15.0.0",
+      "rpds-py==2026.9.1",
+      "scikit-learn==1.5.2",
+      "scipy==1.13.1",
+      "setuptools==78.1.0",
+      "six==1.17.0",
+      "starlette==1.10.0",
+      "sympy==1.13.1",
+      "tensorflow==2.21.0",
+      "termcolor==3.3.0",
+      "text-unidecode==1.3",
+      "threadpoolctl==3.8.0",
+      "torch==2.5.1+cu121",
+      "torchvision==0.20.1+cu121",
+      "tqdm==4.70.1",
+      "traitlets==5.16.1",
+      "truststore==0.10.5",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.0",
+      "uvicorn==0.54.0",
+      "webencodings==0.6.1",
+      "wheel==0.48.0",
+      "wrapt==2.5.2",
+      "xxhash==4.1.0",
+      "yarl==1.25.1"
+    ],
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver": "617.14"
+  }
+}

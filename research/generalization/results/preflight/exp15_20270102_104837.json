@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "variants": {
+    "15A": {
+      "largest_repeat_score_difference": 0.0,
+      "seconds_per_epoch": 43.5,
+      "peak_gpu_mb": 1506.9
+    },
+    "15B": {
+      "largest_repeat_score_difference": 0.0,
+      "seconds_per_epoch": 36.2,
+      "peak_gpu_mb": 1816.8
+    }
+  },
+  "estimated_hours_for_all_runs": 0.8,
+  "config_sha256": "2f33b6198c8d738e45ad3f1ad10ab1d018032cf07fa1f316942ac4d091199aa0",
+  "code_sha256": {
+    "logo_data.py": "798666fc716da020caed25a5e278384772b63c96dbc0cebfe8a6bd851e1531d0",
+    "metrics.py": "407d19697074139de378d27aff99c2ba95fcfe967b865c9a5992da6ababfbf6a",
+    "train_logo.py": "6f1f6873746ca8ba5211f44676b20d58a8934184c680d2dcd686043386eabeec",
+    "pair_data.py": "5e3bf1502f7b4796df0275f6f18333fed3028450b88c84c8992fb05ad540bda7",
+    "train_pairs.py": "e9ce50cc7707cb9eb4b02c5ed76cb9d613608c597aedee7cd4f42a10fec79bb3"
+  },
+  "pairs_index_sha256": "40b14c74bd33e5ac02e08684aa496fafe100be9a590138dc18a1db2224b410b0",
+  "initial_weights": {
+    "file": "efficientnet_b0_rwightman-7f5810bc.pth",
+    "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934"
+  },
+  "device": "cuda"
+}

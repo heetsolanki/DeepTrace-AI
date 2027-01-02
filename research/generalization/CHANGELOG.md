@@ -41,3 +41,14 @@ Details settled while writing the code, before any result:
 - **Epoch choice:** equal validation AUCs are decided by the lower validation loss. The design took the earliest epoch, which could pick a barely trained model if the AUC reaches 1.0 early.
 - **Very small photos** (nearest to 224 pixels) are trimmed slightly and enlarged, because they cannot be shrunk.
 - **Autoencoder version** is pinned to revision `31f26fde`.
+
+## 2 January 2027: Experiment 15 results
+
+- Fixed `pairs/make_pairs.py`, which failed to load the autoencoder file.
+- Experiment 15 passed three of its four limits and failed on authentic video frames. Added `EXPERIMENT_15_ANALYSIS.md`.
+
+## 2 January 2027: Experiment 16 approved
+
+- Added the Experiment 16 design, configuration, code, tests, one-step runner and `manifests/eval_manifest_v3.csv`.
+- `train_pairs.py` can now take another set of training images. Its behaviour for Experiment 15 is unchanged.
+- `score_modern.py` also scores Experiment 16 once it is trained.

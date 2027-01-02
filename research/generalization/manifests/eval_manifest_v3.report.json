@@ -1,0 +1,20 @@
+{
+  "images": 3800,
+  "counts": {
+    "ffhq": 600,
+    "sd15": 1100,
+    "sdxl_kaggle": 1100,
+    "video_frame": 400,
+    "wiki": 600
+  },
+  "rejected": {
+    "ffhq/near_opened": 4,
+    "sd15/monochrome": 175,
+    "sdxl_kaggle/monochrome": 51,
+    "sdxl_kaggle/near_selected": 1,
+    "wiki/exact_duplicate": 1,
+    "wiki/monochrome": 86,
+    "wiki/too_small": 33
+  },
+  "manifest_sha256": "8941831790f731f7e2ab49a634e864a7e6247e136d6ebe681646fe3545e75950"
+}

@@ -1,4 +1,4 @@
-"""Try Experiment 9 and Experiment 15 on images from current AI tools.
+"""Try Experiments 9, 15 and 16 on images from current AI tools.
 
     python -m research.generalization.training.score_modern
 
@@ -22,8 +22,9 @@ from research.generalization.training.logo_data import (
 )
 from research.generalization.training.metrics import auc, threshold_at_fpr
 from research.generalization.training.pair_data import VARIANTS, load_exp15, pair_sources, view_for
+from research.generalization.training import robust
 from research.generalization.training.score_pairs import load_variant
-from research.generalization.training.train_pairs import score_files
+from research.generalization.training.train_pairs import is_complete, score_files
 
 FOLDER = Path("data/modern_diagnostic")
 TYPES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -84,11 +85,19 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     _, rows = load_protocol(root)
     val = [root / r["path"] for r in pair_sources(rows, "val")]
-    for variant in VARIANTS:
-        models = {s: load_variant(root, variant, s, config_sha).to(device) for s in config["seeds"]}
-        on_val = score_files(models, val, view_for(variant), device)
-        values = score_files(models, paths, view_for(variant), device)
-        scored[f"exp{variant}"] = (
+    candidates = {
+        f"exp{variant}": ({s: load_variant(root, variant, s, config_sha) for s in config["seeds"]}, view_for(variant))
+        for variant in VARIANTS
+    }
+    later, later_sha = robust.load_config(root)
+    if all(is_complete(robust.paths_for(root, s)[0]) for s in later["seeds"]):
+        candidates["exp16"] = (
+            {s: robust.load_model(root, s, later_sha) for s in later["seeds"]}, robust.crop_view)
+    for name, (models, view) in candidates.items():
+        models = {s: model.to(device) for s, model in models.items()}
+        on_val = score_files(models, val, view, device)
+        values = score_files(models, paths, view, device)
+        scored[name] = (
             np.mean(list(values.values()), axis=0),
             threshold_at_fpr(np.mean(list(on_val.values()), axis=0)),
         )
