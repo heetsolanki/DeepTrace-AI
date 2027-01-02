@@ -1,0 +1,40 @@
+{
+  "seed": 20270201,
+  "images": 5300,
+  "counts": {
+    "diagnostic/ff_original": 200,
+    "diagnostic/sd15_kaggle": 300,
+    "diagnostic/sdxl_kaggle": 300,
+    "eval2/ffhq": 600,
+    "eval2/sd15": 1100,
+    "eval2/sdxl": 1100,
+    "eval2/stylegan": 1100,
+    "eval2/wiki": 600
+  },
+  "rejected": {
+    "ffhq/near_opened": 1,
+    "sd15/monochrome": 132,
+    "stylegan/near_opened": 91,
+    "stylegan/near_selected": 1,
+    "stylegan/near_version1": 12,
+    "wiki/exact_duplicate": 1,
+    "wiki/monochrome": 87,
+    "wiki/too_small": 22,
+    "wiki/unreadable_or_container": 3
+  },
+  "single_statistic_floor": {
+    "sd15": {
+      "statistic": "contrast",
+      "auc": 0.6018
+    },
+    "sdxl": {
+      "statistic": "bytes_per_pixel",
+      "auc": 0.7327
+    },
+    "stylegan": {
+      "statistic": "high_frequency",
+      "auc": 0.6269
+    }
+  },
+  "manifest_sha256": "cb5a07893e0bba781bba4a3cf9525d21167626e383cc5d74f11048d6acfb6a43"
+}

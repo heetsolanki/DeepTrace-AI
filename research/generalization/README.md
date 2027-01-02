@@ -1,6 +1,6 @@
 # Unseen-generator generalisation
 
-**Status: Experiment 13 is trained but not scored. Experiment 14 is approved and ready to train.**
+**Status: Experiments 13 and 14 are complete. Experiment 14 failed its success limits, and Experiment 9 stays in production. Results are in [EXPERIMENT_13_14_ANALYSIS.md](EXPERIMENT_13_14_ANALYSIS.md). Experiment 15 is approved and its code is ready: follow [RUN_EXPERIMENT_15.md](RUN_EXPERIMENT_15.md).**
 
 To run it, follow [RUN_EXPERIMENT_13.md](RUN_EXPERIMENT_13.md). For the background, read [STEP0_REPORT.md](STEP0_REPORT.md).
 
@@ -13,11 +13,15 @@ To run it, follow [RUN_EXPERIMENT_13.md](RUN_EXPERIMENT_13.md). For the backgrou
 | [04_sealed_cohort_spec.md](04_sealed_cohort_spec.md) | Specification for the new 400-image sealed test |
 | [05_experiment_13_14_spec.md](05_experiment_13_14_spec.md) | Technical specifications for Experiments 13 and 14 |
 | [06_environment.md](06_environment.md) | Dependencies and reproducibility |
+| [07_protocol_v2.md](07_protocol_v2.md) | Evaluation rules for Experiment 15 |
+| [08_experiment_15_design.md](08_experiment_15_design.md) | Matched-pairs experiment |
+| [APP_WORDING_DRAFT.md](APP_WORDING_DRAFT.md) | Wording now used in the application |
 | [CHANGELOG.md](CHANGELOG.md) | Approvals and changes |
 | `configs/` | Machine-readable protocol and experiment settings |
 | `manifests/` | Frozen image lists, opened-test list, sealed cohort template |
 | `results/` | Shortcut diagnostics |
 | `tools/` | Manifest builder, verifier and shortcut diagnostics |
+| `pairs/` | Making and checking matched pairs |
 | `training/` | Image preparation, training, scoring and comparison |
 | `tests/` | Tests on synthetic images |
 

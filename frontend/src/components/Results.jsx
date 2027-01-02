@@ -4,8 +4,8 @@ import Icon from './Icon'
 import ScanField from './ScanField'
 
 const verdicts = {
-  LIKELY_AUTHENTIC: 'Likely authentic',
-  POTENTIALLY_MANIPULATED: 'Potentially manipulated',
+  LIKELY_AUTHENTIC: 'No clear signs of face manipulation',
+  POTENTIALLY_MANIPULATED: 'Possible face manipulation',
   INCONCLUSIVE: 'Inconclusive',
 }
 const faces = { detected: 'Largest face detected', no_face: 'No face detected', unavailable: 'Face detection unavailable' }
@@ -22,7 +22,10 @@ const warnings = {
 }
 
 const scoreText = n => getScorePresentation(n).formatted
-const imageLabel = label => label === 'fake' ? 'Suggests manipulation' : 'Appears authentic'
+const imageLabel = label => label === 'fake' ? 'Possible signs of AI or editing' : 'No known AI traces found'
+const imageNote = label => label === 'fake'
+  ? 'This is not proof. Real photos are sometimes flagged too.'
+  : 'This does not prove the image is real. Images from newer AI tools are often missed.'
 
 function ScoreValue({ value }) {
   const pres = getScorePresentation(value)
@@ -64,9 +67,9 @@ function ScoreScale({ scoreValue, label }) {
         </>}
       </div>
       <div className="score-scale-labels">
-        <span>0.00 Authentic</span>
-        <span>0.50 Boundary</span>
-        <span>1.00 Manipulated</span>
+        <span>0.00 Low match</span>
+        <span>0.50 Threshold</span>
+        <span>1.00 High match</span>
       </div>
     </div>
   </div>
@@ -118,6 +121,7 @@ export function ImageResult({ data }) {
       icon={fullIsFake ? 'manipulated' : 'authentic'}
       fieldLabel="Full-image result"
       title={imageLabel(data.full_image.prediction)}
+      subtitle={imageNote(data.full_image.prediction)}
       requestStatus={data.status}
       scoreValue={data.full_image.fake_probability}
       scoreLabel="Full-image fake-class score"
